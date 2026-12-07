@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche de textes philosophiques</title>
+<style>
+:root{
+  --ink:#1f2933; --muted:#5f6b7a; --line:#d5dbe3; --bg:#f4f6f9; --card:#ffffff; --input:#ffffff; --hover:#eef2f8;
+  --accent:#2b4c7e; --accent2:#2b4c7e; --on-accent:#fff; --focus:#8fb0e0;
+  --bg-conclusion:#fde9a9; --bd-conclusion:#b7791f; --bg-premisse:#cfe6fb; --bd-premisse:#1d6fb8;
+  --mark-bg:#fde9a9; --mark-ink:#1f2933;
+  --font-text:Georgia,"Times New Roman",serif; --col:40%;
+}
+*{box-sizing:border-box}
+html{height:100%}
+body{min-height:100%;margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+.view[hidden]{display:none!important}
+
+/* ---- barre du haut (fine) ---- */
+header{flex:none;background:var(--accent);color:var(--on-accent);padding:8px 22px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+header h1{margin:0;font-size:18px;font-weight:650}
+.hbtns{display:flex;gap:6px;align-items:center;margin-left:auto}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:30px;padding:0;background:transparent;border:1px solid rgba(255,255,255,.4);color:var(--on-accent);border-radius:6px;cursor:pointer}
+.ibtn:hover{background:rgba(255,255,255,.16)}
+.ibtn.on{background:var(--on-accent);color:var(--accent);border-color:var(--on-accent)}
+/* choix du mode de recherche (mots-clés / problème), en haut à gauche */
+.modes{display:inline-flex;border:1px solid rgba(255,255,255,.45);border-radius:7px;overflow:hidden}
+.modes button{background:transparent;border:0;border-radius:0;color:var(--on-accent);font-size:13.5px;padding:4px 12px}
+.modes button+button{border-left:1px solid rgba(255,255,255,.45)}
+.modes button:hover{background:rgba(255,255,255,.16)}
+.modes button.on{background:var(--on-accent);color:var(--accent);font-weight:650}
+.modes .c{display:none}
+@media (max-width:640px){.modes .l{display:none}.modes .c{display:inline}}
+
+/* ---- recherche ---- */
+#v-search{flex:1;min-height:0;max-width:46rem;width:100%;margin:0 auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:16px}
+/* deux encadrés : la recherche, puis le texte, chacun sur fond de carte */
+#gauche,#texte,#pchoix,#pliste,#ptexte{flex:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+input[type=search]{width:100%;font:16px var(--font-text);padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink)}
+/* focus : la bordure s'épaissit de façon homogène, sans ombre portée */
+input[type=search]:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 1px var(--accent2)}
+.tag{display:inline-block;border:1px solid var(--accent2);color:var(--accent2);border-radius:1rem;padding:1px 12px;margin:10px 6px 0 0;font-size:13px;cursor:pointer;user-select:none}
+.tag:hover{background:var(--hover)}
+.tag input{display:none}
+.tag.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:2px;padding:0 1px}
+body.no-theses .these,body.no-theses .these-ligne{display:none}
+.src{font-size:13.5px;color:var(--accent2);cursor:pointer;text-decoration:underline}
+.ref{font-size:13px;color:var(--muted)}
+.res{margin:14px 0}
+#suite{margin:16px 0 4px;text-align:center}
+#suggest{display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center;margin-top:8px}
+#suggest[hidden]{display:none}
+#suggest button{font-size:13px;padding:2px 9px}
+.page code{font-size:13.5px;background:var(--hover);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.res p,#texte p,#ptexte p{font:16px/1.65 var(--font-text);margin:.2rem 0;text-align:justify;hyphens:auto}
+#info{font-size:13px;color:var(--muted);margin:10px 0 0}
+#texte:empty::before{content:"Cliquez sur un résultat pour afficher le texte ici.";color:var(--muted);font-size:14px}
+#ptexte:empty::before{content:"Choisissez un problème, puis un texte : il s'affichera ici.";color:var(--muted);font-size:14px}
+.th{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+#texte h2,#ptexte h2{font:650 18px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--accent2);margin:0 0 4px}
+.cpy{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;padding:0;color:var(--muted)}
+.cpy:hover{color:var(--ink)}
+/* la thèse (résumé rédigé pour l'anthologie) se distingue du texte lui-même */
+.these{font-size:14px;line-height:1.45;color:var(--ink);background:var(--bg-premisse);border-left:4px solid var(--bd-premisse);border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0 22px}
+.these b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.these-ligne{font-size:13.5px;line-height:1.4;color:var(--muted);margin:3px 0}
+
+/* balises du texte affiché, à côté du titre */
+.etqs{display:flex;flex-wrap:wrap;gap:4px 6px;margin:2px 0 6px}
+.etq{display:inline-block;border:1px solid var(--accent2);color:var(--accent2);border-radius:1rem;padding:0 9px;font:12.5px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.acts{flex:none;display:inline-flex;gap:2px}
+
+/* ---- recherche par problème : à gauche, les problèmes (en haut) et leurs textes (en bas) ; à droite, le texte ---- */
+#v-prob{flex:1;min-height:0;max-width:46rem;width:100%;margin:0 auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:16px}
+#pgauche{display:flex;flex-direction:column;gap:16px;min-width:0}
+#pchoix{display:flex;flex-direction:column;max-height:60vh}
+#plist-problemes{overflow-y:auto;min-height:0;margin-top:8px}
+.notion{font:650 12px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 3px}
+.notion:first-child{margin-top:2px}
+.pb{display:flex;gap:8px;align-items:baseline;justify-content:space-between;width:100%;text-align:left;border:0;background:transparent;border-radius:6px;padding:4px 8px;font:15px/1.35 var(--font-text);color:var(--ink)}
+.pb:hover{background:var(--hover)}
+.pb.on{background:var(--accent);color:var(--on-accent)}
+.pb .n{flex:none;font:12.5px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--muted)}
+.pb.on .n{color:var(--on-accent);opacity:.85}
+#pliste h2{font:650 16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--accent2);margin:0 0 4px}
+#pliste .desc{font-size:14px;line-height:1.45;color:var(--muted);margin:0 0 10px}
+#pliste:empty::before{content:"Choisissez un problème ci-dessus : la liste des textes qui s'y rapportent s'affichera ici.";color:var(--muted);font-size:14px}
+#pfiltre{font-size:14px;padding:5px 10px;margin:2px 0 4px}
+#pliste .res{padding:4px 8px;margin:6px -8px;border-radius:6px}
+#pliste .res.sel{background:var(--hover);box-shadow:inset 3px 0 0 var(--accent2)}
+#pinfo{font-size:13px;color:var(--muted);margin:8px 0 0}
+
+/* ---- impression : texte avec numéros de ligne, référence en bas ---- */
+#impr{position:absolute;left:-10000px;top:0;visibility:hidden;width:15.5cm;margin-left:1.5cm;box-sizing:content-box;
+  font:12pt/1.55 Georgia,"Times New Roman",serif;color:#000;hyphens:manual;-webkit-hyphens:manual}
+#impr p{margin:0 0 .7em}
+#impr .ln{display:block;position:relative;text-align:justify;text-align-last:justify}
+#impr .ln.fin{text-align-last:left}
+#impr .ln[data-n]::before{content:attr(data-n);position:absolute;left:-1.1cm;width:.8cm;text-align:right;font:9pt/1.55 system-ui,"Segoe UI",Arial,sans-serif;color:#555}
+#impr .imp-ref{margin-top:1.4em;padding-top:.6em;border-top:.5pt solid #777;font-size:11pt;line-height:1.4;text-align:left;break-inside:avoid}
+@page{size:A4;margin:2.2cm 2cm}
+@media print{
+  html,body{height:auto!important;min-height:0;display:block;background:#fff!important;color:#000}
+  body>*:not(#impr){display:none!important}
+  #impr{position:static;visibility:visible}
+}
+
+/* écran large : recherche et résultats à gauche, texte à droite, chacun avec son défilement */
+@media (min-width:1000px){
+  body{height:100vh}
+  #v-search{max-width:none;margin:0;padding:16px 22px 22px;flex-direction:row}
+  #gauche{flex:0 0 var(--col);overflow-y:auto}
+  #texte{flex:1;overflow-y:auto}
+  #v-prob{max-width:none;margin:0;padding:16px 22px 22px;flex-direction:row}
+  #pgauche{flex:0 0 var(--col);min-height:0}
+  #pchoix{flex:0 1 42%;min-height:9rem;max-height:none}
+  #pliste{flex:1 1 58%;min-height:0;overflow-y:auto}
+  #ptexte{flex:1;overflow-y:auto}
+}
+
+/* ---- pages d'aide et de réglages ---- */
+.page{flex:1;min-height:0;overflow-y:auto;padding:16px 22px 40px}
+.page section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-width:860px;margin:0 auto 16px}
+.page h2{margin:0 0 8px;font-size:15px;font-weight:650;color:var(--accent2)}
+.page h2 small{font-weight:400;color:var(--muted);margin-left:6px}
+.page h3{margin:16px 0 4px;font-size:14.5px;color:var(--accent2)}
+.page .lead{font-size:15.5px;margin:0 0 6px}
+.page ul,.page ol{margin:4px 0;padding-left:22px}
+.page li{margin:3px 0}
+.hint{font-size:13px;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:8px}
+.tools .lw{font-size:13.5px;color:var(--muted)}
+button{font:inherit;font-size:13.5px;cursor:pointer;border:1px solid var(--line);background:var(--input);border-radius:6px;padding:4px 10px;color:var(--ink)}
+button:hover{background:var(--hover)}
+.opt{margin-top:12px}
+.opt:first-of-type{margin-top:0}
+.opt .lw{min-width:11em}
+.palettes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pal{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:6px;min-width:150px}
+.pal[aria-pressed=true],.modebtn[aria-pressed=true],[data-opt][aria-pressed=true]{outline:2px solid var(--accent2);outline-offset:1px;font-weight:650}
+.pv{display:block;width:100%;border:1px solid;border-radius:6px;overflow:hidden}
+.pv b{display:block;height:9px}
+.sw{display:flex;gap:4px;padding:7px 6px}
+.sw i{flex:1;height:26px;border-radius:5px;border:0 solid;border-bottom-width:5px}
+footer{color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>Recherche de textes philosophiques</h1>
+  <span class="modes" role="group" aria-label="Mode de recherche">
+    <button id="mode-mots" class="on" aria-pressed="true"><span class="l">Recherche par mots-clés</span><span class="c">Mots-clés</span></button>
+    <button id="mode-prob" aria-pressed="false"><span class="l">Recherche par problème</span><span class="c">Problèmes</span></button>
+  </span>
+  <span class="hbtns">
+    <button class="ibtn" id="help-btn" title="À propos et mode d'emploi" aria-label="À propos et mode d'emploi" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4.1"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg></button>
+    <button class="ibtn" id="set-btn" title="Paramètres" aria-label="Paramètres" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </span>
+</header>
+
+<main class="view" id="v-search">
+  <div id="gauche">
+    <input id="q" type="search" placeholder="Rechercher… ex. : &quot;état de nature&quot; -guerre, liberté OU libre, auteur:Kant" autofocus>
+    <div id="suggest" hidden></div>
+    <div id="tags"></div>
+    <div id="info"></div>
+    <div id="resultats"></div>
+  </div>
+  <div id="texte"></div>
+</main>
+
+<main class="view" id="v-prob" hidden>
+  <div id="pgauche">
+    <div id="pchoix">
+      <input id="pq" type="search" placeholder="Chercher un problème… ex. : liberté, mort, autrui, vérité">
+      <div id="plist-problemes"></div>
+      <div id="pinfo"></div>
+    </div>
+    <div id="pliste"></div>
+  </div>
+  <div id="ptexte"></div>
+</main>
+
+<div class="view page" id="v-help" hidden>
+  <section>
+    <h2>À propos</h2>
+    <p class="lead">Cet outil permet de <b>rechercher dans une base de textes philosophiques</b> : par mot, par auteur, par titre, par référence ou par thème, ou bien en partant d'un problème philosophique.</p>
+    <p>Ce site a été conçu et réalisé par <b>Sylvain Theulle</b>, professeur de philosophie. Il rassemble des extraits de textes philosophiques et littéraires réunis pour l'enseignement : chaque texte est donné avec sa référence et, pour une partie d'entre eux, une « thèse » et des étiquettes, afin de retrouver facilement un passage.</p>
+    <h3>Recherche par mots-clés</h3>
+    <ul>
+      <li>Saisissez un ou plusieurs mots : seuls sont proposés les passages qui les contiennent <b>tous</b>. Les accents et les majuscules sont ignorés, et un début ou un morceau de mot suffit (<code>liber</code> trouve « liberté », « libéral », « délibérer »…).</li>
+      <li><b>Expression exacte</b> : mettez-la entre guillemets. <code>"état de nature"</code> ne trouve que les passages où ces mots se suivent, dans cet ordre.</li>
+      <li><b>Exclure un mot</b> : faites-le précéder d'un tiret, sans espace. <code>nature -Dieu</code> trouve les passages qui contiennent « nature » mais pas « Dieu ». Si le mot exclu figure dans l'auteur, le titre, la thèse ou la référence, tout le texte est écarté. On peut aussi exclure une expression : <code>-"état de nature"</code>.</li>
+      <li><b>L'un ou l'autre</b> : séparez les mots par <code>OU</code>, en majuscules (en minuscules, « ou » est cherché comme un mot ordinaire). <code>liberté OU libre</code> ; <code>bonheur plaisir OU joie</code> trouve les passages qui contiennent « bonheur » et, en plus, « plaisir » ou « joie ».</li>
+      <li><b>Chercher par auteur</b> : <code>auteur:Kant</code> limite la recherche aux textes de Kant ; tapé seul, il les liste tous. Il suffit du nom ou de son début : <code>auteur:Kant</code> retient aussi les textes signés « Emmanuel Kant ». Dès les premières lettres, des noms sont proposés sous la barre : cliquez sur l'un d'eux (ou appuyez sur Entrée pour le premier). Pour écarter un auteur : <code>-auteur:Kant</code>.</li>
+      <li>Tout se combine : <code>auteur:Rousseau "état de nature" -guerre</code>.</li>
+      <li><b>Ordre des résultats</b> : les textes sont classés par pertinence, et les passages d'un même texte restent groupés. Un texte vient d'autant plus haut que les mots cherchés y sont fréquents, qu'ils sont rares dans l'ensemble de la base (un mot rare compte plus qu'un mot courant), qu'ils figurent dans un passage court plutôt que noyés dans un long, qu'ils y apparaissent comme mots entiers plutôt que comme morceaux de mots, et qu'ils figurent dans le titre ou la thèse. Ce classement est statistique : il ne juge pas de l'importance philosophique d'un texte. On peut revenir à l'ordre de la base dans les paramètres.</li>
+      <li>Les étiquettes (sous la barre de recherche) permettent de restreindre la recherche : si vous cliquez sur une étiquette, la recherche ne se fait que dans l'ensemble des textes qui portent cette étiquette (sans mot saisi, tous ces textes sont listés). Si vous en cochez plusieurs, un texte est retenu dès qu'il en porte une au moins. Seule une partie des textes porte des étiquettes : les autres n'apparaissent pas quand une étiquette est cochée. Les étiquettes à majuscule correspondent aux notions du programme de terminale, les autres à des champs disciplinaires.</li>
+      <li>Cliquez sur un résultat (auteur et titre soulignés) pour afficher le texte complet à droite, au bon paragraphe, avec les mots recherchés surlignés.</li>
+      <li>Le bouton « imprimante » à côté du titre du texte affiché ouvre la fenêtre d'impression du navigateur (on peut y choisir « Enregistrer au format PDF ») : le texte est imprimé avec des numéros de ligne (réglables dans les paramètres) et, en bas, sa référence complète. La thèse n'est pas imprimée.</li>
+      <li>La « thèse » qui précède certains textes n'est pas de l'auteur : c'est un résumé rédigé pour la base, <b>généré en partie de façon automatique</b> (à l'aide d'une intelligence artificielle). Il faut la prendre avec une certaine prudence : elle est là essentiellement pour faciliter la recherche, et ne remplace pas la lecture du texte.</li>
+    </ul>
+    <h3>Recherche par problème</h3>
+    <ul>
+      <li>Le bouton « Recherche par problème », en haut à gauche, ouvre une autre manière de chercher : au lieu de partir de mots, on part d'une <b>question philosophique</b> (« Le libre arbitre est-il une illusion ? », « Pourquoi punir ? »…). Les problèmes sont rangés par notion ; la barre en haut à gauche permet de les filtrer (<code>mort</code>, <code>autrui</code>, <code>liberté</code>…).</li>
+      <li>Cliquez sur un problème : en dessous s'affichent sa présentation et la liste des textes qui s'y rapportent, avec leur thèse. Un même texte peut relever de plusieurs problèmes. Le champ « Filtrer ces textes » restreint la liste à un auteur ou à un mot.</li>
+      <li>Cliquez sur un texte pour l'afficher à droite ; on peut le copier ou l'imprimer comme dans la recherche par mots-clés.</li>
+      <li>Les textes ont été <b>rattachés aux problèmes de façon automatique</b>, d'après les mots de leur titre et de leur thèse : les premiers de la liste sont en général les plus nets, les derniers peuvent n'avoir qu'un rapport lointain avec la question, et certains textes pertinents peuvent manquer.</li>
+      <li>L'adresse de la page indique le problème choisi : on peut la copier pour envoyer un lien direct vers ce problème.</li>
+    </ul>
+    <h3>Sources et droits</h3>
+    <p><b>Origine des textes.</b> Une grande partie des textes de cette base a été réunie par <b>Cédric Eyssette</b>, que je remercie.</p>
+    <p><b>Le site</b> (sa conception, son organisation, les titres, les thèses et les étiquettes) est mis à disposition sous licence <a href="https://creativecommons.org/licenses/by-nd/4.0/deed.fr" target="_blank" rel="noopener">Creative Commons Attribution – Pas de modification 4.0 (CC BY-ND 4.0)</a>. Vous pouvez le copier et le partager en citant son auteur, Sylvain Theulle. Vous pouvez aussi le modifier pour votre usage personnel, mais vous ne pouvez pas rediffuser la version modifiée.</p>
+    <p><b>Les textes</b> ne sont pas couverts par cette licence : ils restent la propriété de leurs auteurs, traducteurs et éditeurs. Il s'agit d'extraits, toujours accompagnés de leur référence, reproduits à des fins d'enseignement et de recherche, dans le cadre du droit de courte citation et de l'exception pédagogique prévus par le Code de la propriété intellectuelle (art. L122-5). Toute reproduction ou diffusion en dehors de ce cadre reste soumise à l'accord des ayants droit.</p>
+    <p>Si vous êtes l'auteur ou l'ayant droit d'un texte et souhaitez qu'il soit retiré, ou que sa référence soit corrigée, vous pouvez me contacter : <span class="hint">[adresse électronique à indiquer]</span>. Je procéderai au retrait.</p>
+    <div class="tools"><button id="help-back">← Retour à la recherche</button></div>
+  </section>
+</div>
+
+<div class="view page" id="v-settings" hidden>
+  <section>
+    <h2>Apparence <small>mode clair ou sombre, et palette de couleurs</small></h2>
+    <div class="tools" style="margin-top:0" id="modes">
+      <span class="lw">Mode :</span>
+      <button class="modebtn" data-mode="clair" aria-pressed="false">Clair</button>
+      <button class="modebtn" data-mode="sombre" aria-pressed="false">Sombre</button>
+      <button class="modebtn" data-mode="auto" aria-pressed="false">Selon le système</button>
+    </div>
+    <div class="palettes" id="palettes"></div>
+  </section>
+  <section>
+    <h2>Lecture et affichage <small>police, thèses, largeur des colonnes, ordre des résultats</small></h2>
+    <div class="tools opt">
+      <span class="lw">Police des textes :</span>
+      <button data-opt="font" data-val="serif" aria-pressed="false" style="font-family:Georgia,serif">Avec empattements</button>
+      <button data-opt="font" data-val="sans" aria-pressed="false">Sans empattements</button>
+    </div>
+    <div class="tools opt">
+      <span class="lw">Thèses :</span>
+      <button data-opt="theses" data-val="oui" aria-pressed="false">Afficher</button>
+      <button data-opt="theses" data-val="non" aria-pressed="false">Masquer</button>
+    </div>
+    <div class="tools opt">
+      <span class="lw">Largeur de la recherche :</span>
+      <button data-opt="col" data-val="30" aria-pressed="false">Étroite</button>
+      <button data-opt="col" data-val="40" aria-pressed="false">Moyenne</button>
+      <button data-opt="col" data-val="50" aria-pressed="false">Large</button>
+      <span class="hint">(grand écran seulement)</span>
+    </div>
+    <div class="tools opt">
+      <span class="lw">Numéros de ligne à l'impression :</span>
+      <button data-opt="lignes" data-val="1" aria-pressed="false">Chaque ligne</button>
+      <button data-opt="lignes" data-val="5" aria-pressed="false">Toutes les 5 lignes</button>
+      <button data-opt="lignes" data-val="10" aria-pressed="false">Toutes les 10 lignes</button>
+    </div>
+    <div class="tools opt">
+      <span class="lw">Ordre des résultats :</span>
+      <button data-opt="ordre" data-val="pertinence" aria-pressed="false">Par pertinence</button>
+      <button data-opt="ordre" data-val="base" aria-pressed="false">Dans l'ordre de la base</button>
+    </div>
+    <p class="hint">Par pertinence, les textes qui correspondent le mieux à la recherche viennent en premier (voir l'aide) ; dans l'ordre de la base, ils suivent l'ordre où ils ont été saisis.</p>
+    <p class="hint">Ces réglages sont conservés dans ce navigateur.</p>
+    <div class="tools"><button id="set-back">← Retour à la recherche</button></div>
+  </section>
+</div>
+
+<div id="impr" aria-hidden="true"></div>
+
+<script src="commun.js"></script>
+<script>
+/* ================= Apparence (même moteur de thème que l'Atelier d'argumentation) ================= */
+const PALETTES={
+  classique:{label:'Classique',accent:[215,42],tint:[215,22],hues:{conclusion:42,premisse:210,objection:2,reponse:145}},
+  daltonien:{label:'Contrasté',accent:[205,65],tint:[0,0],rs:92,rl:80,bs:75,bl:28,hues:{conclusion:50,premisse:215,objection:25,reponse:170}},
+  foret:{label:'Forêt',accent:[150,45],tint:[125,20],rs:52,rl:85,bs:45,bl:28,hues:{conclusion:55,premisse:178,objection:350,reponse:95}},
+  sepia:{label:'Sépia',accent:[25,55],tint:[38,50],rs:38,rl:83,bs:34,bl:30,hues:{conclusion:56,premisse:200,objection:352,reponse:105}},
+  prune:{label:'Prune',accent:[285,42],tint:[285,24],rs:68,rl:89,bs:50,bl:38,hues:{conclusion:48,premisse:268,objection:335,reponse:175}}
+};
+const PREF_KEY='recherche-textes-theme';
+let PREF={palette:'classique',mode:'auto',font:'serif',theses:'oui',col:'40',lignes:'5',ordre:'pertinence'};
+const OPTS={font:['serif','sans'],theses:['oui','non'],col:['30','40','50'],lignes:['1','5','10'],ordre:['pertinence','base']};
+const hsl=(h,s,l)=>`hsl(${h} ${s}% ${l}%)`;
+function isDark(){
+  if(PREF.mode==='sombre')return true;
+  if(PREF.mode==='clair')return false;
+  return typeof window.matchMedia==='function'&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+function makeTheme(pal,dark){
+  const [ah,as]=pal.accent,[th,ts]=pal.tint,v={},roles={};
+  if(dark)Object.assign(v,{'--bg':hsl(th,ts*.5,9),'--card':hsl(th,ts*.5,14),'--input':hsl(th,ts*.5,11),'--hover':hsl(th,ts*.5,21),'--line':hsl(th,ts*.4,27),'--ink':hsl(th,14,90),'--muted':hsl(th,8,66),
+    '--accent':hsl(ah,as,24),'--accent2':hsl(ah,Math.min(as+15,70),74),'--on-accent':'#ffffff','--focus':hsl(ah,55,55)});
+  else Object.assign(v,{'--bg':hsl(th,ts,95),'--card':'#ffffff','--input':hsl(th,Math.min(ts,25),100),'--hover':hsl(th,ts+6,92),'--line':hsl(th,ts*.9+4,84),'--ink':hsl(th,25,15),'--muted':hsl(th,10,40),
+    '--accent':hsl(ah,as+10,32),'--accent2':hsl(ah,as+10,32),'--on-accent':'#ffffff','--focus':hsl(ah,60,65)});
+  for(const k in pal.hues){
+    const h=pal.hues[k],rs=pal.rs||78,rl=pal.rl||87,bs=pal.bs||55,bl=pal.bl||36;
+    roles[k]=dark?{bg:hsl(h,Math.round(rs*.4),22),bd:hsl(h,Math.min(bs+5,80),66)}:{bg:hsl(h,rs,rl),bd:hsl(h,bs,bl)};
+  }
+  for(const k in roles){v['--bg-'+k]=roles[k].bg;v['--bd-'+k]=roles[k].bd;}
+  /* surlignage : en sombre, jaune vif à texte noir (contraste élevé) ; en clair, teinte de la palette */
+  const hc=pal.hues.conclusion;
+  v['--mark-bg']=dark?hsl(hc,95,60):roles.conclusion.bg;
+  v['--mark-ink']=dark?'#14110a':v['--ink'];
+  return {v,roles};
+}
+function applyTheme(){
+  const dark=isDark(),t=makeTheme(PALETTES[PREF.palette]||PALETTES.classique,dark),st=document.documentElement.style;
+  for(const k in t.v)st.setProperty(k,t.v[k]);
+  st.colorScheme=dark?'dark':'light';
+  st.setProperty('--font-text',PREF.font==='sans'?'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif':'Georgia,"Times New Roman",serif');
+  st.setProperty('--col',PREF.col+'%');
+  document.body.classList.toggle('no-theses',PREF.theses==='non');
+}
+function loadPrefs(){try{const d=JSON.parse(localStorage.getItem(PREF_KEY)||'null');if(d){if(PALETTES[d.palette])PREF.palette=d.palette;if(['clair','sombre','auto'].includes(d.mode))PREF.mode=d.mode;for(const k in OPTS)if(OPTS[k].includes(String(d[k])))PREF[k]=String(d[k]);}}catch(e){}}
+function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(PREF));}catch(e){}}
+function renderPalettes(){
+  const dark=isDark();
+  document.getElementById('palettes').innerHTML=Object.keys(PALETTES).map(k=>{
+    const t=makeTheme(PALETTES[k],dark),r=t.roles,v=t.v;
+    return `<button class="pal" data-pal="${k}" aria-pressed="${k===PREF.palette}"><span class="pv" style="background:${v['--bg']};border-color:${v['--line']}"><b style="background:${v['--accent']}"></b><span class="sw">${['conclusion','premisse','objection','reponse'].map(x=>`<i style="background:${r[x].bg};border-color:${r[x].bd}"></i>`).join('')}</span></span>${PALETTES[k].label}</button>`;
+  }).join('');
+  document.querySelectorAll('.modebtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===PREF.mode?'true':'false'));
+  document.querySelectorAll('[data-opt]').forEach(b=>b.setAttribute('aria-pressed',PREF[b.dataset.opt]===b.dataset.val?'true':'false'));
+}
+
+/* ================= Navigation : recherche (par mots-clés ou par problème) / aide / paramètres ================= */
+let LAST='search';      // dernière vue de recherche affichée : on y revient en quittant l'aide ou les paramètres
+function showView(name){
+  if(name==='search'||name==='prob')LAST=name;
+  ['search','prob','help','settings'].forEach(v=>{document.getElementById('v-'+v).hidden=v!==name;});
+  [['help-btn','help'],['set-btn','settings'],['mode-mots','search'],['mode-prob','prob']].forEach(([id,v])=>{
+    const b=document.getElementById(id);b.classList.toggle('on',name===v);b.setAttribute('aria-pressed',name===v?'true':'false');
+  });
+  if(name==='prob'&&typeof ouvrirProblemes==='function')ouvrirProblemes();
+  if(name==='search'||name==='prob')majAdresse();
+}
+// l'adresse garde la trace du mode et du problème choisi (#probleme/identifiant), pour pouvoir partager un lien
+function majAdresse(){
+  let h='';
+  if(LAST==='prob')h='#probleme'+(probCourant?'/'+encodeURIComponent(probCourant):'');
+  if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search);
+}
+function initUI(){
+  loadPrefs();applyTheme();renderPalettes();
+  const toggle=v=>showView(document.getElementById('v-'+v).hidden?v:LAST);
+  document.getElementById('help-btn').onclick=()=>toggle('help');
+  document.getElementById('set-btn').onclick=()=>toggle('settings');
+  document.getElementById('help-back').onclick=()=>showView(LAST);
+  document.getElementById('set-back').onclick=()=>showView(LAST);
+  document.getElementById('mode-mots').onclick=()=>{showView('search');document.getElementById('q').focus();};
+  document.getElementById('mode-prob').onclick=()=>{showView('prob');document.getElementById('pq').focus();};
+  document.getElementById('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;PREF.mode=b.dataset.mode;savePrefs();applyTheme();renderPalettes();});
+  document.getElementById('v-settings').addEventListener('click',e=>{const b=e.target.closest('[data-opt]');if(!b)return;PREF[b.dataset.opt]=b.dataset.val;savePrefs();applyTheme();renderPalettes();if(b.dataset.opt==='ordre'&&typeof chercher==='function')chercher();});
+  document.getElementById('palettes').addEventListener('click',e=>{const b=e.target.closest('[data-pal]');if(!b)return;PREF.palette=b.dataset.pal;savePrefs();applyTheme();renderPalettes();});
+  if(typeof window.matchMedia==='function'){const mq=window.matchMedia('(prefers-color-scheme: dark)');const f=()=>{if(PREF.mode==='auto'){applyTheme();renderPalettes();}};if(mq.addEventListener)mq.addEventListener('change',f);}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(!document.getElementById('v-help').hidden||!document.getElementById('v-settings').hidden))showView(LAST);});
+}
+initUI();
+
+/* ================= Recherche et affichage ================= */
+let docs = [];
+let termesCourants = [];
+const choisis = new Set();
+
+// norm(), lireItal() : voir commun.js (partagé avec le moteur de recherche)
+
+const esc = c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] || c);
+const e = s => s.replace(/[&<>]/g, esc);
+
+
+// p : texte sans marques ; np : sa version normalisée ; mask : italique ou non, caractère par caractère (facultatif)
+function surligner(p, np, termes, mask) {
+  const m = new Array(p.length).fill(false);
+  for (const t of termes) {
+    let i = -1;
+    while ((i = np.indexOf(t, i + 1)) >= 0) for (let k = i; k < i + t.length; k++) m[k] = true;
+  }
+  let h = '', mk = false, it = false;
+  const ferme = () => { if (mk) h += '</mark>'; if (it) h += '</em>'; mk = it = false; };
+  for (let k = 0; k < p.length; k++) {
+    const wi = !!(mask && mask[k]);
+    if (m[k] !== mk || wi !== it) { ferme(); if (wi) h += '<em>'; if (m[k]) h += '<mark>'; mk = m[k]; it = wi; }
+    h += esc(p[k]);
+  }
+  ferme();
+  return h;
+}
+const rendu = (x, nx, termes) => surligner(x.t, nx, termes, x.m);
+
+const source = (doc, d, i, termes) =>
+  `<span class="src" data-d="${d}"${i === undefined ? '' : ` data-i="${i}"`}>` +
+  `${surligner(doc.auteur, doc.normAuteur, termes)}, <em>${surligner(doc.titre, doc.normTitre, termes)}</em></span>`;
+
+const SVG = p => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICON_COPY = SVG('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>');
+const ICON_OK = SVG('<polyline points="20 6 9 17 4 12"/>');
+const ICON_PRINT = SVG('<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>');
+
+// Impression : le texte est d'abord mis en page dans #impr (hors écran, à la largeur exacte de la page imprimée),
+// on relève la ligne de chaque mot, puis on reconstruit chaque ligne comme un bloc portant son numéro.
+function motsHTML(x) {
+  // x = {t, m} ; renvoie une liste de mots en HTML (italiques conservées)
+  const mots = [];
+  let cur = '', it = false;
+  const flush = () => { if (cur) { mots.push(cur); } cur = ''; it = false; };
+  for (let k = 0; k < x.t.length; k++) {
+    const c = x.t[k];
+    if (/\s/.test(c)) { if (it) cur += '</em>'; flush(); continue; }
+    const wi = !!x.m[k];
+    if (wi !== it) { cur += wi ? '<em>' : '</em>'; it = wi; }
+    cur += esc(c);
+  }
+  if (it) cur += '</em>';
+  flush();
+  return mots;
+}
+function preparerImpression(doc) {
+  const zone = document.getElementById('impr');
+  zone.innerHTML = doc.pp.map(x => '<p>' + motsHTML(x).map(w => `<span class="w">${w}</span>`).join(' ') + '</p>').join('');
+  const pas = +PREF.lignes || 5;
+  let n = 0;
+  zone.querySelectorAll('p').forEach(p => {
+    const mots = [...p.querySelectorAll('.w')].map(s => ({ h: s.innerHTML, y: Math.round(s.getBoundingClientRect().top) }));
+    const lignes = [];
+    mots.forEach(m => {
+      const l = lignes[lignes.length - 1];
+      if (l && Math.abs(l.y - m.y) < 4) l.mots.push(m.h); else lignes.push({ y: m.y, mots: [m.h] });
+    });
+    p.innerHTML = lignes.map((l, i) => {
+      n++;
+      return `<span class="ln${i === lignes.length - 1 ? ' fin' : ''}"${n % pas === 0 ? ` data-n="${n}"` : ''}>${l.mots.join(' ')}</span>`;
+    }).join('');
+  });
+  let ref = rendu(doc.refP, doc.normRef, []);
+  // si la référence ne nomme ni l'auteur ni l'ouvrage (ex. « chap. 2 et 8 »), on la fait précéder de « Auteur, Titre, »
+  const court = doc.titre.split(' : ')[0];
+  if (!doc.normRef.includes(norm(doc.auteur.split(/\s+/).pop())) && !doc.normRef.includes(norm(court)))
+    ref = `${e(doc.auteur)}, <em>${e(court)}</em>, ` + ref;
+  if (!/[.!?…]$/.test(doc.refP.t.trim())) ref += '.';
+  zone.insertAdjacentHTML('beforeend', `<div class="imp-ref">${ref}</div>`);
+}
+function imprimerTexte(d) {
+  const doc = docs[d];
+  if (!doc) return;
+  preparerImpression(doc);
+  const titre = document.title;
+  document.title = `${doc.auteur} – ${doc.titre}`.slice(0, 120);   // nom proposé pour le PDF
+  window.print();
+  document.title = titre;
+}
+window.addEventListener('afterprint', () => { document.getElementById('impr').innerHTML = ''; });
+
+// Copie « Auteur, Titre », la référence, puis les paragraphes (sans la thèse, qui n'est pas de l'auteur)
+function copierTexte(btn, d) {
+  const doc = docs[d];
+  if (!doc) return;
+  // texte brut : les italiques restent notées *…* (Markdown, Obsidian) ; texte mis en forme : vraies italiques (Word, LibreOffice)
+  const txt = `${doc.auteur}, ${doc.titre}\n${doc.reference}\n\n${doc.paragraphes.join('\n\n')}`;
+  const html = `<p>${e(doc.auteur)}, <em>${e(doc.titre)}</em><br>${rendu(doc.refP, doc.normRef, [])}</p>` +
+               doc.pp.map((x, i) => `<p>${surligner(x.t, doc.norm[i], [], x.m)}</p>`).join('');
+  const fin = () => { btn.innerHTML = ICON_OK; setTimeout(() => { btn.innerHTML = ICON_COPY; }, 1200); };
+  const repli = () => {
+    const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); fin(); } catch (err) {}
+    t.remove();
+  };
+  const brut = () => { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(fin, repli); else repli(); };
+  if (navigator.clipboard && navigator.clipboard.write && window.ClipboardItem)
+    navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([txt], { type: 'text/plain' }), 'text/html': new Blob([html], { type: 'text/html' }) })]).then(fin, brut);
+  else brut();
+}
+
+// Affiche le texte n° d dans une zone (#texte pour la recherche par mots-clés, #ptexte pour la recherche par problème),
+// au paragraphe « cible », avec les mots « termes » surlignés.
+function afficher(d, cible, zone = document.getElementById('texte'), termes = termesCourants) {
+  const doc = prep(docs[d]);
+  let h = `<div class="th"><div><h2>${e(doc.auteur)}, <em>${e(doc.titre)}</em></h2>` +
+          (doc.tags.length ? `<div class="etqs">${doc.tags.map(t => `<span class="etq">${e(t)}</span>`).join('')}</div>` : '') + `</div>` +
+          `<span class="acts"><button class="cpy" data-printtext title="Imprimer (avec numéros de ligne et référence)" aria-label="Imprimer le texte">${ICON_PRINT}</button>` +
+          `<button class="cpy" data-copytext title="Copier le texte (avec sa référence)" aria-label="Copier le texte">${ICON_COPY}</button></span></div>` +
+          `<p class="ref">${rendu(doc.refP, doc.normRef, [])}</p>` +
+          (doc.these ? `<div class="these"><b>Thèse</b>${rendu(doc.theseP, doc.normThese, [])}</div>` : '');
+  doc.pp.forEach((x, i) => {
+    h += `<p data-p="${i}">${surligner(x.t, doc.norm[i], termes, x.m)}</p>`;
+  });
+  zone.innerHTML = h;
+  zone.dataset.d = d;
+  zone.scrollTop = 0;
+  const el = cible === undefined ? null : zone.querySelector(`[data-p="${cible}"]`);
+  (el || zone).scrollIntoView({ block: el ? 'center' : 'start' });
+}
+
+// Bases chargées et fusionnées, dans cet ordre (pour en ajouter une : ajouter son nom ici)
+const BASES = ['textes.json'];
+const PAR_PAGE = 50;          // nombre de résultats affichés à la fois
+
+// Préparation d'un texte pour l'affichage : faite seulement quand il est affiché, pour que le chargement reste rapide.
+function prep(doc) {
+  if (doc.pp) return doc;
+  doc.pp = doc.paragraphes.map(lireItal);            // texte sans marques d'italique + position des italiques
+  doc.norm = doc.pp.map(x => norm(x.t));
+  doc.normAuteur = norm(doc.auteur);
+  doc.normTitre = norm(doc.titre);
+  doc.these = doc.these || '';
+  doc.theseP = lireItal(doc.these);
+  doc.normThese = norm(doc.theseP.t);
+  doc.refP = lireItal(doc.reference);
+  doc.normRef = norm(doc.refP.t);
+  return doc;
+}
+
+// La recherche elle-même se fait en arrière-plan (recherche.worker.js) : la page ne se fige pas.
+const moteur = new Worker('recherche.worker.js');
+let moteurPret = false, numRequete = 0, termesEnvoyes = [], minuteur = 0;
+let resultats = null, termesResultats = [], affiches = 0;   // résultats : paires (texte, paragraphe ; -1 = texte entier)
+
+// On attend une courte pause dans la frappe avant de lancer la recherche
+function lancerRecherche() { clearTimeout(minuteur); minuteur = setTimeout(chercher, 150); }
+
+// Analyse de la saisie :
+//   mot                → doit figurer (début ou morceau de mot accepté)
+//   "une expression"   → doit figurer telle quelle
+//   -mot, -"expr"      → ne doit pas figurer
+//   a OU b  (ou a | b) → l'un ou l'autre
+//   auteur:nom, auteur:"nom composé", -auteur:nom → filtre sur l'auteur
+function analyser(saisie) {
+  const req = { clauses: [], exclus: [], auteurs: [], auteursExclus: [] };
+  const re = /(-)?(auteur:)?(?:"([^"]*)"?|(\S+))/gi;
+  let m, ou = false;
+  while ((m = re.exec(saisie))) {
+    const neg = !!m[1], aut = !!m[2], expr = m[3] !== undefined;
+    const brut = expr ? m[3] : m[4];
+    if (!neg && !aut && !expr && (brut === 'OU' || brut === '|')) { ou = true; continue; }
+    if (!expr && /^-?auteur:$/i.test(brut)) continue;          // « auteur: » en cours de frappe
+    const t = norm(brut).trim().replace(/\s+/g, ' ');
+    if (t.length < 2) { ou = false; continue; }
+    if (aut) (neg ? req.auteursExclus : req.auteurs).push(t);
+    else if (neg) req.exclus.push(t);
+    else if (ou && req.clauses.length) req.clauses[req.clauses.length - 1].push(t);
+    else req.clauses.push([t]);
+    ou = false;
+  }
+  req.termes = req.clauses.flat();      // ce qui sera surligné
+  return req;
+}
+
+function chercher() {
+  clearTimeout(minuteur);
+  const req = analyser(document.getElementById('q').value);
+  termesCourants = req.termes;
+  const info = document.getElementById('info');
+  numRequete++;
+  if (!req.clauses.length && !req.auteurs.length && !choisis.size) {
+    resultats = null;
+    document.getElementById('resultats').innerHTML = '';
+    info.textContent = (req.exclus.length || req.auteursExclus.length)
+      ? 'Indiquez aussi ce que vous cherchez (un mot, un auteur ou une étiquette).' : '';
+    return;
+  }
+  if (!moteurPret) info.textContent = 'Préparation des textes… la recherche se lancera dans un instant.';
+  termesEnvoyes = req.termes;
+  req.tags = [...choisis];
+  req.pertinence = PREF.ordre !== 'base';
+  moteur.postMessage({ type: 'chercher', id: numRequete, requete: req });
+}
+
+// Suggestions de noms quand on tape auteur:…
+let auteursListe = [];      // { nom, n (nombre de textes), mots (normalisés) }
+function majSuggestions() {
+  const champ = document.getElementById('q'), zone = document.getElementById('suggest');
+  const avant = champ.value.slice(0, champ.selectionStart);
+  const m = avant.match(/(^|\s)(-?auteur:)("?)([^"]*)$/i);
+  if (!m || (!m[3] && /\s/.test(m[4]))) { zone.hidden = true; return; }
+  const filtre = norm(m[4]).split(/[\s\-]+/).filter(Boolean);
+  if (!filtre.length || filtre.join('').length < 2) { zone.hidden = true; return; }
+  const trouves = auteursListe
+    .filter(a => filtre.every(f => a.mots.some(w => w.startsWith(f))))
+    .sort((x, y) => y.n - x.n)
+    .slice(0, 8);
+  if (!trouves.length) { zone.hidden = true; return; }
+  zone.innerHTML = '<span class="hint">Auteurs :</span>' + trouves.map(a =>
+    `<button type="button" data-nom="${e(a.nom).replace(/"/g, '&quot;')}">${e(a.nom)} <span class="hint">(${a.n})</span></button>`).join('');
+  zone.dataset.debut = avant.length - m[0].length + m[1].length;
+  zone.dataset.fin = avant.length;
+  zone.dataset.prefixe = m[2];
+  zone.hidden = false;
+}
+function choisirAuteur(nom) {
+  const champ = document.getElementById('q'), zone = document.getElementById('suggest');
+  const debut = +zone.dataset.debut, fin = +zone.dataset.fin;
+  const ins = zone.dataset.prefixe + (/\s/.test(nom) ? `"${nom}"` : nom) + ' ';
+  const apres = champ.value.slice(fin).replace(/^"/, '').replace(/^\s+/, '');
+  champ.value = champ.value.slice(0, debut) + ins + apres;
+  champ.focus();
+  champ.setSelectionRange(debut + ins.length, debut + ins.length);
+  zone.hidden = true;
+  chercher();
+}
+
+function ligneResultat(d, i, termes) {
+  const doc = prep(docs[d]);
+  if (i < 0)
+    return `<div class="res">${source(doc, d, undefined, termes)} ` +
+           `<span class="ref">(${rendu(doc.refP, doc.normRef, termes)} ; ${doc.paragraphes.length} paragraphes)</span>` +
+           (doc.these ? `<div class="these-ligne">Thèse : ${rendu(doc.theseP, doc.normThese, termes)}</div>` : '') + `</div>`;
+  const x = doc.pp[i];
+  return `<div class="res">${source(doc, d, i, termes)}<p>${surligner(x.t, doc.norm[i], termes, x.m)}</p></div>`;
+}
+
+// Affiche les résultats par paquets : les suivants arrivent en faisant défiler la liste (ou avec le bouton)
+const observateur = new IntersectionObserver(ents => { if (ents.some(x => x.isIntersecting)) afficherSuite(); }, { rootMargin: '300px' });
+function afficherSuite() {
+  if (!resultats) return;
+  observateur.disconnect();
+  const zone = document.getElementById('resultats');
+  const suite = document.getElementById('suite');
+  if (suite) suite.remove();
+  const total = resultats.length / 2, fin = Math.min(affiches + PAR_PAGE, total);
+  let h = '';
+  for (let k = affiches; k < fin; k++) h += ligneResultat(resultats[2 * k], resultats[2 * k + 1], termesResultats);
+  affiches = fin;
+  const reste = total - affiches;
+  if (reste > 0) h += `<div id="suite"><button>Afficher la suite (${reste} résultat${reste > 1 ? 's' : ''} restant${reste > 1 ? 's' : ''})</button></div>`;
+  zone.insertAdjacentHTML('beforeend', h);
+  if (reste > 0) observateur.observe(document.getElementById('suite'));
+}
+
+moteur.onmessage = ev => {
+  const m = ev.data, info = document.getElementById('info');
+  if (m.type === 'pret') {
+    moteurPret = true;
+    // (si une recherche est en attente, ce sont ses résultats qui s'afficheront)
+    if (!document.getElementById('q').value.trim() && !choisis.size) info.textContent = docs.length + ' textes chargés';
+  } else if (m.type === 'resultats') {
+    if (m.id !== numRequete) return;        // réponse à une recherche déjà dépassée par la frappe
+    resultats = m.res;
+    termesResultats = termesEnvoyes;
+    affiches = 0;
+    const n = resultats.length / 2;
+    info.textContent = n + (n > 1 ? ' résultats' : ' résultat');
+    document.getElementById('resultats').innerHTML = '';
+    afficherSuite();
+  } else if (m.type === 'erreur') {
+    info.textContent = 'Erreur pendant la préparation des textes : ' + m.message;
+  }
+};
+
+function initialiser() {
+  const tous = [...new Set(docs.flatMap(d => d.tags || []))].sort((a, b) => a.localeCompare(b, 'fr'));
+  const zoneTags = document.getElementById('tags');
+  zoneTags.innerHTML = tous.map(t => `<label class="tag"><input type="checkbox" value="${e(t)}">${e(t)}</label>`).join('');
+  zoneTags.onchange = ev => {
+    const c = ev.target;
+    if (c.checked) choisis.add(c.value); else choisis.delete(c.value);
+    c.parentNode.classList.toggle('on', c.checked);
+    chercher();
+  };
+
+  document.getElementById('resultats').onclick = ev => {
+    if (ev.target.closest('#suite button')) { afficherSuite(); return; }
+    const s = ev.target.closest('.src');
+    if (s) afficher(+s.dataset.d, s.dataset.i === undefined ? undefined : +s.dataset.i);
+  };
+  // boutons « copier » et « imprimer » du texte affiché (dans l'une ou l'autre vue)
+  ['texte', 'ptexte'].forEach(id => {
+    const zone = document.getElementById(id);
+    zone.onclick = ev => {
+      const b = ev.target.closest('[data-copytext]');
+      if (b) { copierTexte(b, +zone.dataset.d); return; }
+      if (ev.target.closest('[data-printtext]')) imprimerTexte(+zone.dataset.d);
+    };
+  });
+  initProblemes();
+  const parNom = new Map();
+  docs.forEach(d => parNom.set(d.auteur, (parNom.get(d.auteur) || 0) + 1));
+  auteursListe = [...parNom].map(([nom, n]) => ({ nom, n, mots: norm(nom).split(/[\s\-]+/).filter(Boolean) }));
+  const champ = document.getElementById('q'), sugg = document.getElementById('suggest');
+  champ.addEventListener('input', () => { lancerRecherche(); majSuggestions(); });
+  champ.addEventListener('keydown', ev => {
+    if (sugg.hidden) return;
+    if (ev.key === 'Enter') { ev.preventDefault(); const b = sugg.querySelector('[data-nom]'); if (b) choisirAuteur(b.dataset.nom); }
+    else if (ev.key === 'Escape') { ev.stopPropagation(); sugg.hidden = true; }
+  });
+  sugg.onclick = ev => { const b = ev.target.closest('[data-nom]'); if (b) choisirAuteur(b.dataset.nom); };
+  document.getElementById('info').textContent = moteurPret ? docs.length + ' textes chargés' : 'Préparation des textes…';
+  if (document.getElementById('q').value.trim()) chercher();   // mots tapés pendant le chargement
+}
+
+/* ================= Recherche par problème =================
+   problemes.json donne une liste de problèmes philosophiques, chacun avec les identifiants des textes qui s'y
+   rapportent (rangés du plus au moins caractéristique). Cette liste est produite par outils/problemes.py. */
+let problemes = null;          // [{ id, notion, question, description, textes (identifiants), idx (numéros dans docs), cle }]
+let probCourant = decodeURIComponent((location.hash.match(/^#probleme\/(.+)$/) || [])[1] || '');
+let probTextes = [];           // numéros (dans docs) des textes du problème affiché
+let probSel = -1;              // texte affiché à droite
+
+const chargementProblemes = fetch('problemes.json', { cache: 'no-cache' })
+  .then(r => { if (!r.ok) throw new Error('problemes.json'); return r.json(); })
+  .then(j => j.problemes);
+
+// Appelée une fois les textes chargés
+function initProblemes() {
+  const parId = new Map(docs.map((d, i) => [d.id, i]));
+  chargementProblemes.then(liste => {
+    problemes = liste.map(p => ({ ...p,
+      idx: p.textes.map(i => parId.get(i)).filter(i => i !== undefined),
+      cle: norm(p.notion + ' ' + p.question + ' ' + p.description) }));
+    listerProblemes();
+    if (probCourant && problemes.some(p => p.id === probCourant)) afficherProbleme(probCourant, false);
+    else probCourant = '';
+  }).catch(err => {
+    document.getElementById('pinfo').textContent = 'Impossible de charger la liste des problèmes (' + (err.message || err) + ').';
+  });
+
+  const pq = document.getElementById('pq');
+  pq.addEventListener('input', listerProblemes);
+  pq.addEventListener('keydown', ev => {      // Entrée : ouvre le premier problème de la liste
+    if (ev.key !== 'Enter') return;
+    const b = document.querySelector('#plist-problemes [data-pb]');
+    if (b) { ev.preventDefault(); afficherProbleme(b.dataset.pb, true); }
+  });
+  document.getElementById('plist-problemes').onclick = ev => {
+    const b = ev.target.closest('[data-pb]');
+    if (b) afficherProbleme(b.dataset.pb, true);
+  };
+  const liste = document.getElementById('pliste');
+  liste.addEventListener('input', ev => { if (ev.target.id === 'pfiltre') remplirTextes(); });
+  liste.onclick = ev => {
+    const s = ev.target.closest('.src');
+    if (!s) return;
+    probSel = +s.dataset.d;
+    marquerSelection();
+    afficher(probSel, undefined, document.getElementById('ptexte'), termesFiltre());
+  };
+}
+
+// Appelée à chaque ouverture de la vue
+function ouvrirProblemes() {
+  if (!problemes) document.getElementById('pinfo').textContent = 'Chargement des problèmes…';
+  else if (!document.getElementById('plist-problemes').children.length) listerProblemes();
+}
+
+// Liste des problèmes, groupés par notion, filtrée par les mots tapés (tous doivent figurer dans la notion, la question ou sa présentation)
+function listerProblemes() {
+  if (!problemes) return;
+  const mots = norm(document.getElementById('pq').value).split(/\s+/).filter(m => m.length >= 2);
+  let h = '', notion = '', n = 0;
+  for (const p of problemes) {
+    if (!mots.every(m => p.cle.includes(m))) continue;
+    if (p.notion !== notion) { notion = p.notion; h += `<div class="notion">${e(notion)}</div>`; }
+    h += `<button class="pb${p.id === probCourant ? ' on' : ''}" data-pb="${p.id}">` +
+         `<span>${surligner(p.question, norm(p.question), mots)}</span>` +
+         `<span class="n" title="${p.idx.length} texte${p.idx.length > 1 ? 's' : ''}">${p.idx.length}</span></button>`;
+    n++;
+  }
+  document.getElementById('plist-problemes').innerHTML = h ||
+    '<p class="hint">Aucun problème ne correspond. Essayez un autre mot (une notion, par exemple), ou videz la recherche pour revoir toute la liste.</p>';
+  document.getElementById('pinfo').textContent = mots.length
+    ? `${n} problème${n > 1 ? 's' : ''} sur ${problemes.length}` : `${problemes.length} problèmes`;
+}
+
+// Affiche, sous la liste des problèmes, la question choisie et ses textes
+function afficherProbleme(id, defiler) {
+  const p = problemes.find(x => x.id === id);
+  if (!p) return;
+  probCourant = id;
+  probTextes = p.idx;
+  majAdresse();
+  document.querySelectorAll('#plist-problemes .pb').forEach(b => b.classList.toggle('on', b.dataset.pb === id));
+  const zone = document.getElementById('pliste');
+  zone.innerHTML = `<h2>${e(p.question)}</h2><p class="desc">${e(p.description)}</p>` +
+    `<input id="pfiltre" type="search" placeholder="Filtrer ces ${p.idx.length} textes : auteur, mot du titre ou de la thèse…">` +
+    `<div id="pfinfo" class="hint"></div><div id="ptextes"></div>`;
+  remplirTextes();
+  zone.scrollTop = 0;
+  if (!defiler) {     // arrivée par un lien : la liste des problèmes défile jusqu'au problème choisi
+    const l = document.getElementById('plist-problemes'), b = l.querySelector('.pb.on');
+    if (b) l.scrollTop += b.getBoundingClientRect().top - l.getBoundingClientRect().top - 40;
+  }
+  // petit écran : les textes sont sous la liste des problèmes, on y descend
+  if (defiler && window.innerWidth < 1000) zone.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
+const termesFiltre = () => {
+  const f = document.getElementById('pfiltre');
+  return f ? norm(f.value).split(/\s+/).filter(m => m.length >= 2) : [];
+};
+function remplirTextes() {
+  const mots = termesFiltre();
+  const res = mots.length ? probTextes.filter(d => {
+    const doc = docs[d];
+    doc.cleProb = doc.cleProb || norm(doc.auteur + ' ' + doc.titre + ' ' + texteSansItal(doc.these || ''));
+    return mots.every(m => doc.cleProb.includes(m));
+  }) : probTextes;
+  document.getElementById('ptextes').innerHTML = res.map(d => ligneResultat(d, -1, mots)).join('');
+  document.getElementById('pfinfo').textContent = mots.length
+    ? `${res.length} texte${res.length > 1 ? 's' : ''} sur ${probTextes.length}`
+    : `${res.length} texte${res.length > 1 ? 's' : ''}, des plus caractéristiques aux plus éloignés`;
+  marquerSelection();
+}
+function marquerSelection() {
+  document.querySelectorAll('#ptextes .res').forEach(r => {
+    const s = r.querySelector('.src');
+    r.classList.toggle('sel', !!s && +s.dataset.d === probSel);
+  });
+}
+
+// lien direct vers la recherche par problème (#probleme ou #probleme/identifiant)
+if (/^#probleme/.test(location.hash)) showView('prob');
+
+document.getElementById('info').textContent = 'Chargement des textes…';
+// cache 'no-cache' : le navigateur revérifie toujours les fichiers (évite d'afficher une ancienne base gardée en cache)
+Promise.all(BASES.map(f => fetch(f, { cache: 'no-cache' }).then(r => {
+  if (!r.ok) throw new Error(f);
+  return r.text();
+})))
+  .then(textes => {
+    moteur.postMessage({ type: 'charger', textes });   // le moteur commence sa préparation pendant que la page lit les textes
+    docs = textes.flatMap(t => JSON.parse(t));
+    initialiser();
+  })
+  .catch(err => {
+    document.getElementById('info').textContent =
+      'Impossible de charger les textes (' + (err.message || err) + ') : ouvrir la page via un serveur, pas en double-cliquant sur le fichier.';
+  });
+</script>
+</body>
+</html>
