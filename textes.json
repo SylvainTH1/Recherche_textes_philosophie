@@ -74250,20 +74250,6 @@
   ]
  },
  {
-  "id": "fin3619",
-  "auteur": "Montesquieu",
-  "titre": "De l’esprit des lois : l’union véritable et la liberté",
-  "these": "La vraie union politique est une harmonie où les oppositions concourent au bien général, et une république où tout le monde est tranquille n’a pas de liberté",
-  "reference": "Montesquieu, référence non précisée",
-  "tags": [
-   "politique",
-   "Liberté"
-  ],
-  "paragraphes": [
-   "Demander, dans un État libre, des gens hardis dans la guerre et timides dans la paix, c’est vouloir des choses impossibles, et, pour règle générale, toutes les fois qu’on verra tout le monde tranquille dans un État qui se donne le nom de république, on peut être assuré que la liberté n’y est pas. Ce qu’on appelle union dans un corps politique est une chose très équivoque : la vraie est une union d’harmonie, qui fait que toutes les parties, quelque opposées qu’elles nous paraissent, concourent au bien général de la Société, comme des dissonances dans la musique concourent à l’accord total. Il peut y avoir de l’union dans un État où l’on ne croit voir que du trouble, c’est-à-dire une harmonie d’où résulte le bonheur, qui seul est la vraie paix. Il en est comme des parties de cet Univers, éternellement liées par l’action des unes et la réaction des autres. Mais, dans l’accord du despotisme asiatique, c’est-à-dire de tout gouvernement qui n’est pas modéré, il y a toujours une division réelle : le laboureur, l’homme de guerre, le négociant, le magistrat, le noble, ne sont joints que parce que les uns oppriment les autres sans résistance, et, si l’on y voit de l’union, ce ne sont pas des citoyens qui sont unis, mais des corps morts, ensevelis les uns auprès des autres."
-  ]
- },
- {
   "id": "fin3624",
   "auteur": "Montesquieu",
   "titre": "De l’esprit des lois : la corruption de la vertu républicaine",
@@ -97285,20 +97271,6 @@
   ]
  },
  {
-  "id": "new111",
-  "auteur": "Jean-Jacques Rousseau",
-  "titre": "Du Contrat social : la religion civile et l’intolérance",
-  "these": "Il faut tolérer les religions qui tolèrent les autres, mais chasser de l’État celui qui dit que hors de l’Église il n’est point de salut, la religion civile se limitant à quelques dogmes simples dont l’intolérance est le seul négatif",
-  "reference": "Jean-Jacques Rousseau, *Du Contrat Social*, IV",
-  "tags": [
-   "politique",
-   "Religion"
-  ],
-  "paragraphes": [
-   "Maintenant qu’il n’y a plus et qu’il ne peut plus y avoir de Religion nationale exclusive, on doit tolérer toutes celles qui tolèrent les autres, autant que leurs dogmes n’ont rien de contraire aux devoirs du Citoyen. Mais quiconque ose dire : « Hors de l’Eglise, point de Salut », doit être chassé de l’État. […] Les dogmes de la religion civile doivent être simples, en petit nombre, énoncés avec précision […]. L’existence de la Divinité puissante, intelligente, bienfaisante, prévoyante et pourvoyante, la vie à venir, le bonheur des justes, le châtiment des méchants, la sainteté du contrat social et des lois : voilà les dogmes positifs. Quant aux dogmes négatifs, je les borne à un seul, c’est l’intolérance : elle rentre dans les cultes que nous avons exclus"
-  ]
- },
- {
   "id": "new112",
   "auteur": "De Joseph Maistre",
   "titre": "De la souveraineté du peuple : le préjugé, besoin de l’homme et du gouvernement",
@@ -101139,7 +101111,7 @@
   "these": "Les croyances sont des cartes du monde qui portent en elles leur interprétation ; elles se distinguent des simples pensées parce qu’elles guident l’action",
   "reference": "David Armstrong, *Belief, Truth and Knowledge* (1973), p. 3-4",
   "tags": [
-   "psychologie",
+   "Science",
    "Raison",
    "Conscience"
   ],
@@ -101179,7 +101151,7 @@
   "these": "Une croyance vraie sans raisons est un savoir si une loi la lie à son objet, comme un bon thermomètre à la température réelle",
   "reference": "David Armstrong, *Belief, Truth and Knowledge* (1973), p. 166",
   "tags": [
-   "psychologie",
+   "Science",
    "Vérité",
    "Raison"
   ],
@@ -101196,6 +101168,7 @@
   "these": "Définir le savoir ne fournit pas de critère pour reconnaître nos savoirs : ce qu’est le savoir et quels savoirs nous avons sont deux questions",
   "reference": "David Armstrong, *Belief, Truth and Knowledge* (1973), p. 190-191",
   "tags": [
+   "Science",
    "Vérité",
    "Raison"
   ],
@@ -101205,6 +101178,285 @@
    "Mais comment l’analyse que nous avons proposée pourrait-elle nous fournir un tel moyen d’identification ? A sait que p si sa croyance est telle que, étant donné les caractéristiques de la situation de A, sa croyance doit être vraie. Mais il n’y aurait aucun moyen d’utiliser cette formule dans la recherche du savoir, à moins de savoir *déjà* que la chose crue est vraie, ce qui rendrait la formule superflue. On peut alors soutenir que l’inutilité de la formule montre qu’elle est nécessairement fausse.",
    "Cette objection résulte pourtant de la confusion entre deux questions entièrement différentes : (i) « Qu’est-ce que le savoir (non inférentiel) ? » et (ii) « Quel savoir (non inférentiel) avons-nous ? ». Ce sont des questions distinctes. La première porte sur le concept de savoir et, parce que c’est une question conceptuelle, c’est en un sens large une question logique. La seconde est une question empirique. Or c’est à la première question que nous avons essayé de répondre, et on ne peut pas reprocher à cette réponse de ne pas nous aider particulièrement à répondre à la seconde. Pourquoi le ferait-elle ? Depuis quand l’élaboration de définitions éclaire-t-elle des questions de fait empiriques ? Il est pourtant naturel, d’une certaine façon, de se laisser séduire par l’idée qu’une réponse à la première question peut être mise à l’épreuve par son utilité pour répondre à la seconde. Nous ne pouvons nous empêcher de penser qu’une conception satisfaisante de la nature du savoir devrait nous aider concrètement à en déterminer l’étendue.",
    "Mais tenons-nous-en fermement à ceci : de même que la définition d’un albinos n’est pas une recette pour trouver des albinos, de même une définition du savoir n’est pas une recette pour obtenir du savoir."
+  ]
+ },
+ {
+  "id": "jan001",
+  "auteur": "Thomas Hobbes",
+  "titre": "Léviathan : l’égalité devant l’impôt",
+  "these": "L’impôt est le prix de la protection de l’État : comme chacun lui doit également sa vie, l’impôt juste se calcule sur ce qu’on consomme et non sur ce qu’on possède",
+  "reference": "Thomas Hobbes, *Léviathan* (1651), chapitre XXX",
+  "tags": [
+   "économie",
+   "Justice",
+   "État"
+  ],
+  "paragraphes": [
+   "Une égale justice suppose une égale imposition des taxes, égalité qui ne dépend pas de l’égalité des richesses, mais de celle de la dette dont tout homme est redevable à la République pour sa défense. Il n’est pas suffisant qu’un homme travaille pour se maintenir en vie, il doit aussi se battre, si c’est nécessaire, pour la sécurité de son travail. Les hommes doivent, ou faire comme le firent les Juifs au retour de leur captivité, quand ils réédifièrent le temple, bâtissant d’une main et tenant l’épée de l’autre, ou payer d’autres hommes pour qu’ils combattent à leur place. En effet, les impôts que le peuple paie au pouvoir souverain ne sont rien d’autre que les gages dus à ceux qui tiennent l’épée publique pour défendre les particuliers dans l’exercice de leurs différents métiers et états. Étant donné que l’avantage que chacun tire de cela est la jouissance de la vie, qui est également chère aux pauvres et aux riches, la dette dont un pauvre est redevable à ceux qui défendent sa vie est la même que celle dont un riche est redevable pour la défense de la sienne (mais les riches, qui ont les pauvres à leur service, peuvent être débiteurs non seulement pour leur propre personne, mais aussi pour beaucoup plus d’hommes). Ceci étant considéré, l’égalité d’imposition consiste plus en l’égalité de ce qui est consommé qu’en l’égalité des richesses des personnes qui consomment la même chose. Pour quelle raison celui qui travaille beaucoup et qui, épargnant ce qu’il gagne, consomme peu, serait-il plus imposé que celui qui, vivant dans l’oisiveté, gagne peu et dépense tout ce qu’il gagne, alors que le premier n’est pas plus protégé par la République que le deuxième? Mais quand les impôts sont calculés sur ce que les gens consomment, tout homme paie également pour ce dont il use, et la République n’est pas escroquée par le gaspillage excessif des particuliers."
+  ]
+ },
+ {
+  "id": "jan002",
+  "auteur": "Georg Simmel",
+  "titre": "Sociologie : le conflit, composante de l’unité du groupe",
+  "these": "L’unité d’un groupe ne se réduit pas à l’accord de ses membres, elle comprend aussi leurs oppositions : un conflit dommageable entre individus peut être positif pour l’ensemble",
+  "reference": "Georg Simmel, *Soziologie. Untersuchungen über die Formen der Vergesellschaftung*, Leipzig, Duncker et Humblot, 1908, chapitre IV, « Der Streit » (« Le conflit »), p. 187-188",
+  "tags": [
+   "sociologie",
+   "politique"
+  ],
+  "paragraphes": [
+   "L’idée fausse selon laquelle l’une de ces actions réciproques [unité et division] démolirait ce que l’autre construit, et que ce qui subsiste à la fin serait le résultat de leur soustraction (alors qu’il faudrait bien plutôt y voir celui de leur addition), cette idée fausse provient sans doute du double sens du concept d’unité.",
+   "Nous appelons unité l’accord et la cohésion des éléments sociaux, par opposition à leurs divisions, à leurs séparations, à leurs dissonances ; mais nous appelons aussi unité la synthèse totale des personnes, des énergies et des formes en un groupe, la totalité qu’ils composent finalement, dans laquelle sont comprises aussi bien les relations unitaires au sens étroit que les relations duelles. Ainsi, la formation collective que nous éprouvons comme « unie », nous la rapportons à ceux de ses éléments fonctionnels qui passent pour spécifiquement unitaires, en excluant donc l’autre signification, plus large, du mot.",
+   "À cette imprécision contribue de son côté le double sens correspondant de la division ou de l’opposition. Comme celle-ci déploie entre les éléments singuliers son action négatrice ou destructrice, on en conclut naïvement qu’elle doit agir de la même manière sur la relation d’ensemble. Mais en réalité, ce qui, entre des individus, considéré isolément et dans une direction déterminée, est quelque chose de négatif et de dommageable, n’a nullement besoin d’agir de même à l’intérieur de la totalité de la relation. Car ici, avec d’autres actions réciproques que le conflit n’affecte pas, se forme un tableau tout nouveau (la concurrence des individus au sein d’une unité économique le montre peut-être le plus simplement), dans lequel le négatif et le duel, déduction faite de ce qu’ils ont pu détruire dans des relations singulières, jouent un rôle tout à fait positif."
+  ]
+ },
+ {
+  "id": "jan003",
+  "auteur": "Georg Simmel",
+  "titre": "Sociologie : le procès, un combat fondé sur des normes communes",
+  "these": "Le procès est le plus impitoyable des conflits, mais il repose sur une unité profonde : les adversaires reconnaissent la même loi et les mêmes règles",
+  "reference": "Georg Simmel, *Soziologie. Untersuchungen über die Formen der Vergesellschaftung*, Leipzig, Duncker et Humblot, 1908, chapitre IV, « Der Streit » (« Le conflit »), p. 201-202",
+  "tags": [
+   "sociologie",
+   "droit",
+   "Justice"
+  ],
+  "paragraphes": [
+   "Mais c’est précisément par sa pure objectivité que ce type de conflit, [le conflit judiciaire], le plus impitoyable de tous (parce qu’il se tient entièrement au-delà des oppositions subjectives de la pitié et de la cruauté), repose pourtant, pris dans son ensemble, sur la présupposition d’une unité et d’une communauté des parties, et cela avec une rigueur et une constance que n’exige presque aucune autre relation. La commune soumission à la loi, la reconnaissance réciproque que la décision ne doit être prise que d’après le poids objectif des raisons, le respect de formes inviolables pour les deux parties, la conscience d’être, dans toute la procédure, enveloppé par une puissance et un ordre sociaux qui seuls lui donnent sens et sécurité : tout cela fait reposer le procès sur une large base d’unités et d’accords entre les ennemis. De même, mais à un moindre degré, les parties à une négociation ou à une affaire commerciale forment une unité, en tant qu’elles reconnaissent, malgré toute l’opposition de leurs intérêts, des normes qui les lient en commun et les obligent. Les présuppositions communes, qui excluent du procès tout ce qui est simplement personnel, ont ce caractère de pure objectivité auquel répondent de leur côté l’inflexibilité, l’âpreté, le caractère inconditionnel du conflit. Le procès ne montre donc pas moins que le jeu de combat la corrélation entre la dualité et l’unité de la relation sociologique : ce que le combat a de plus extrême et d’inconditionnel se produit justement parce qu’il est entouré et porté par la stricte unité de normes et de conditions communes."
+  ]
+ },
+ {
+  "id": "jan004",
+  "auteur": "Georg Simmel",
+  "titre": "Sociologie : la concurrence, une lutte utile au groupe",
+  "these": "Dans la concurrence, on lutte sans se tourner contre l’adversaire : au lieu de détruire des forces, la recherche de la victoire conduit chacun à produire des valeurs pour tous",
+  "reference": "Georg Simmel, *Soziologie. Untersuchungen über die Formen der Vergesellschaftung*, Leipzig, Duncker et Humblot, 1908, chapitre IV, « Der Streit » (« Le conflit »), p. 216",
+  "tags": [
+   "sociologie",
+   "économie"
+  ],
+  "paragraphes": [
+   "Ainsi s’entrelacent dans cette forme, [la concurrence], de la manière la plus étonnante, la subjectivité du but visé et l’objectivité du résultat obtenu : une unité supra-individuelle, de nature objective ou sociale, englobe les parties et leur combat ; on combat avec l’adversaire sans se tourner contre lui, pour ainsi dire sans le toucher. De la sorte, le ressort subjectif et antagonique nous conduit à réaliser des valeurs objectives, et la victoire dans la lutte n’est pas à proprement parler le succès d’une lutte, mais celui de réalisations de valeurs qui se situent au-delà d’elle.",
+   "C’est là que réside l’immense valeur de la concurrence pour le cercle social, pourvu que les concurrents soient compris dans un tel cercle. Les autres types de combat, ceux où le prix se trouve dès l’origine entre les mains de l’une des parties, ou bien ceux où le motif est l’hostilité subjective et non le gain d’un prix, font que les valeurs et les forces des combattants se consument mutuellement, et ne laissent souvent à l’ensemble, pour résultat, que ce qui reste de la simple soustraction de la force la plus faible à la plus forte. À l’inverse, la concurrence, là où elle se garde de tout mélange avec les autres formes de combat, accroît le plus souvent les valeurs grâce à sa combinaison sans pareille : du point de vue du groupe, elle offre des mobiles subjectifs comme moyens de produire des valeurs sociales objectives ; du point de vue de la partie, elle se sert de la production de ce qui a une valeur objective comme d’un moyen d’obtenir des satisfactions subjectives."
+  ]
+ },
+ {
+  "id": "jan005",
+  "auteur": "Georg Simmel",
+  "titre": "Sociologie : l’échange, un compromis qui évite le combat",
+  "these": "L’échange est un compromis qui remplace le vol et le combat : chacun renonce à un objet contre un autre de même valeur, ce qui suppose de se détacher du désir immédiat",
+  "reference": "Georg Simmel, *Soziologie. Untersuchungen über die Formen der Vergesellschaftung*, Leipzig, Duncker et Humblot, 1908, chapitre IV, « Der Streit » (« Le conflit »), p. 250-251",
+  "tags": [
+   "sociologie",
+   "économie"
+  ],
+  "paragraphes": [
+   "Dans l’ensemble, le compromis, en particulier celui que rend possible le caractère fongible des biens, a beau faire partie pour nous des techniques de vie quotidiennes et allant de soi, il est l’une des plus grandes inventions de l’humanité. C’est l’impulsion de l’homme à l’état de nature comme de l’enfant que de saisir sans plus de façons tout objet qui lui plaît, peu importe qu’il se trouve déjà en la possession d’autrui. Le vol est, avec le don, la forme la plus immédiate du changement de propriétaire, et celui-ci, dans les conditions primitives, va donc rarement sans combat. Or ce combat peut être évité si l’on offre au propriétaire de l’objet désiré un autre objet, tiré de ce que l’on possède soi-même, et si l’on rend ainsi la dépense totale finalement moindre que si l’on poursuivait ou engageait la lutte : le comprendre, c’est le commencement de toute économie civilisée, de tout échange de biens d’un niveau supérieur. Tout échange portant sur des choses est un compromis. Et c’est assurément ce qui marque la rareté des choses, en comparaison de ce qui est purement de l’âme, que leur échange suppose toujours qu’on cède et qu’on renonce, tandis que l’amour et tous les contenus de l’esprit peuvent s’échanger sans que l’enrichissement doive se payer d’un appauvrissement. Quand on rapporte que, dans certains types de société, il passe pour chevaleresque de piller et de se battre pour le butin, mais pour indigne et vulgaire d’échanger et d’acheter, c’est en partie l’effet du caractère de compromis propre à l’échange, de la concession et du renoncement qui en font le pôle opposé du combat et de la victoire.",
+   "Tout échange présuppose que les évaluations et les intérêts ont pris un caractère objectif. Ce qui est décisif n’est plus alors la simple force subjective du désir, à laquelle seul le combat correspond, mais la valeur de l’objet, reconnue par les deux intéressés, et qui, tout en restant objectivement la même, peut s’exprimer dans des objets différents. Renoncer à l’objet évalué, parce qu’on reçoit sous une autre forme la quantité de valeur qu’il contient, voilà le moyen, vraiment merveilleux dans sa simplicité, de régler des intérêts opposés autrement que par le combat. Mais ce moyen a sûrement exigé un long développement historique, car il présuppose que le sentiment général de la valeur se soit psychologiquement détaché de l’objet singulier avec lequel il était d’abord confondu, qu’on se soit élevé au-dessus de l’emprise du désir immédiat. Le compromis par substitution, dont l’échange est un cas particulier, signifie la possibilité de principe, même si elle n’est que très partiellement réalisée, d’éviter le combat ou d’y mettre fin avant que la simple force des sujets n’en ait décidé."
+  ]
+ },
+ {
+  "id": "jan006",
+  "auteur": "Max Gluckman",
+  "titre": "The peace in the feud : la paix née des liens croisés",
+  "these": "Les liens croisés entre groupes, comme le mariage, divisent chaque camp en cas de vengeance et poussent au règlement du conflit : la coutume unit là même où elle divise",
+  "reference": "Max Gluckman, « The peace in the feud », *Past and Present*, vol. 8, n° 1, 1955",
+  "tags": [
+   "anthropologie",
+   "sociologie",
+   "Justice"
+  ],
+  "paragraphes": [
+   "Evans-Pritchard (1) a lui-même souligné les aspects positifs des liens qui unissent les membres des groupes de vengeance agnatiques (2) à des personnes extérieures à ces groupes. J’ai pour ma part soutenu qu’ils exercent un effet de division à l’intérieur du groupe, et c’est sur ce point qu’Elizabeth Colson a mis l’accent dans son étude des Tonga de Rhodésie du Nord. Je ne peux restituer ici toute la beauté de son étude, mais je résume un cas qu’elle a consigné : c’est l’exemple le plus net dont nous disposions, pour l’Afrique, des effets de la menace de vengeance.",
+   "Un homme du clan de l’Éland tua un homme du clan du Lion. Le meurtrier fut arrêté par les Britanniques et mis en prison ; mais les Lions rompirent toute relation avec les Élands qui vivaient dans le voisinage. Des hommes de l’Éland établis dans des villages du Lion, et des hommes du Lion établis dans des villages de l’Éland, dirent à Mlle Colson qu’autrefois ils se seraient enfuis pour rentrer chez eux ; dans la situation présente, les Lions frappèrent d’ostracisme les Élands qui habitaient le même village qu’eux. Les femmes mariées à des hommes de l’autre groupe ne pouvaient plus partager la vie conjugale de leur mari ni cuisiner pour lui, ce qui contrariait les maris. Finalement, un fils qu’une femme de l’Éland avait eu d’un homme du Lion tomba malade et mourut : le devin déclara que l’esprit de l’homme assassiné avait tué l’enfant parce que le prix du sang n’avait pas été payé. Les femmes commencèrent alors à faire pression sur leurs parents masculins pour qu’ils règlent l’affaire. Les Élands proposèrent une compensation par l’intermédiaire de personnes alliées par mariage à la fois à eux et aux Lions ; la paix fut conclue et du bétail fut promis en réparation de l’homicide, comme prix du sang. Ici encore, la dispersion du groupe de vengeance et le mariage de ses femmes avec des hommes d’autres groupes de vengeance produisirent des divisions dans les rangs de chaque groupe et exercèrent une pression en faveur d’un règlement. La mort d’un enfant, que la coutume imputait à l’esprit vengeur, créa une situation qui rendait obligatoire une rencontre, à l’occasion de laquelle d’autres parents des deux parties servirent d’intermédiaires.",
+   "Le principe général que je viens d’énoncer a été reconnu depuis longtemps par de nombreux savants, mais d’autres en ont méconnu la portée. Dans leur grande *History of English Law*, Pollock et Maitland écrivent qu’à l’époque anglo-saxonne « une atteinte à la personne était en premier lieu une cause de faide (3), ou guerre privée, entre les parentèles de l’auteur du tort et de la personne lésée ». La *Shorter Cambridge Medieval History* affirme que la faide « engendrait un état de guerre privée incessante dans la communauté, et divisait les parentèles elles-mêmes lorsque le tort était commis par un membre contre un autre membre du même groupe ». J’en doute. Le groupe de vengeance anglo-saxon, appelé *sib*, qui était en droit de réclamer le prix du sang pour un mort, se composait de tous ses parents, par les hommes comme par les femmes, jusqu’aux cousins au sixième degré. Mais le groupe qui résidait et travaillait ensemble semble avoir été une forme de famille élargie patriarcale ; nous constatons là encore que le groupe de vengeance ne coïncidait pas avec le groupe local. Et si l’on recense les parents de chaque homme jusqu’à ses cousins au sixième degré, ils forment un ensemble très dispersé, incapable de se mobiliser. Chaque homme, avec ses seuls frères et sœurs germains, était le centre de sa propre *sib* ; et tout individu était membre des *sibs* de beaucoup d’autres. J’irai même jusqu’à suggérer que, dans une région de peuplement ancien, où les intermariages avaient été nombreux, presque chacun devait être membre de la *sib* de chacun. Par conséquent, lorsqu’il fallait exercer la vengeance ou obtenir réparation, certains devaient appartenir à la fois à la *sib* du plaignant et à celle de l’accusé. Ils ont sûrement fait pression en faveur d’un règlement équitable. […]",
+   "Cette paix naît de l’existence de relations de nombreuses sortes, et des valeurs que la coutume attache à chacune d’elles. Ces liens divisent les hommes sur un point ; mais cette division, au sein d’un groupe plus large et sur une plus longue durée, conduit à l’établissement de l’ordre social. D’un district éloigné à l’autre, les hommes peuvent se quereller. Plus l’aire concernée est restreinte, plus les liens sociaux sont nombreux. Mais à mesure que l’aire se resserre, les occasions de querelle se multiplient ; et c’est ici que leurs liens contradictoires à la fois les éloignent les uns des autres et les mettent en relation avec d’autres personnes, qui veillent à ce qu’un règlement intervienne. De cette façon, la coutume unit là même où elle divise, coopération et conflit s’équilibrant l’un l’autre. À l’échelle la plus large, la cohésion s’exprime en termes rituels, soutenue par la crainte d’une sanction surnaturelle, là où les valeurs sont incontestées et tenues pour des axiomes. C’est pourquoi la réconciliation rituelle et le sacrifice suivent souvent le règlement d’une querelle, et que l’on recourt à des procédés rituels pour parvenir à un accommodement.",
+   "(1) L’article s’appuie sur les études devenues classiques de E. E. Evans-Pritchard, *Les Nuer* (1940) et *Parenté et mariage chez les Nuer* (1951).",
+   "(2) Un agnat est un membre d’une famille descendant par les hommes d’un même père de famille. « Agnatique » est quasi-synonyme de « patrilinéaire ».",
+   "(3) La faide est un système de vengeance privée opposant deux clans ou deux familles. Disparue au Moyen-Âge en Europe, elle se rapproche beaucoup de la vendetta pratiquée dans certaines régions de Méditerranée."
+  ]
+ },
+ {
+  "id": "jan007",
+  "auteur": "Montesquieu",
+  "titre": "Considérations sur les causes de la grandeur des Romains et de leur décadence : les divisions nécessaires à la liberté",
+  "these": "Un État libre a besoin de divisions, car la vraie union est une harmonie d’oppositions : c’est la grandeur de Rome, et non ses divisions, qui a causé sa perte",
+  "reference": "Montesquieu, *Considérations sur les causes de la grandeur des Romains et de leur décadence* (1734), chapitre IX",
+  "tags": [
+   "politique",
+   "histoire",
+   "Liberté"
+  ],
+  "paragraphes": [
+   "Rome avait soumis tout l’univers, avec le secours des peuples d’Italie, auxquels elle avait donné, en différents temps, divers privilèges […]. Mais, lorsque ce droit fut celui de la souveraineté universelle, qu’on ne fut rien dans le monde si l’on n’était citoyen romain, et qu’avec ce titre on était tout, les peuples d’Italie résolurent de périr ou d’être Romains. Ne pouvant en venir à bout par leurs brigues et par leurs prières, ils prirent la voie des armes […]",
+   "Pour lors, Rome ne fut plus cette ville dont le peuple n’avait eu qu’un même esprit, un même amour pour la liberté, une même haine pour la tyrannie, où cette jalousie du pouvoir du sénat et des prérogatives des grands, toujours mêlée de respect, n’était qu’un amour de l’égalité. Les peuples d’Italie étant devenus ses citoyens, chaque ville y apporta son génie, ses intérêts particuliers, et sa dépendance de quelque grand protecteur. La ville, déchirée, ne forma plus un tout ensemble, et, comme on n’en était citoyen que par une espèce de fiction, qu’on n’avait plus les mêmes magistrats, les mêmes murailles, les mêmes dieux, les mêmes temples, les mêmes sépultures, on ne vit plus Rome des mêmes yeux, on n’eut plus le même amour pour la patrie, et les sentiments romains ne furent plus.",
+   "Les ambitieux firent venir à Rome des villes et des nations entières pour troubler les suffrages ou se les faire donner ; les assemblées furent de véritables conjurations ; on appela comices une troupe de quelques séditieux ; l’autorité du peuple, ses lois, lui-même, devinrent des choses chimériques, et l’anarchie fut telle qu’on ne put plus savoir si le peuple avait fait une ordonnance, ou s’il ne l’avait point faite.",
+   "On n’entend parler dans les auteurs que des divisions qui perdirent Rome. Mais on ne voit pas que ces divisions y étaient nécessaires, qu’elles y avaient toujours été, et qu’elles y devaient toujours être. Ce fut uniquement la grandeur de la République qui fit le mal, et qui changea en guerres civiles les tumultes populaires. Il fallait bien qu’il y eût à Rome des divisions, et ces guerriers si fiers, si audacieux, si terribles au-dehors, ne pouvaient pas être bien modérés au-dedans. Demander, dans un État libre, des gens hardis dans la guerre et timides dans la paix, c’est vouloir des choses impossibles, et, pour règle générale, toutes les fois qu’on verra tout le monde tranquille dans un État qui se donne le nom de république, on peut être assuré que la liberté n’y est pas.",
+   "Ce qu’on appelle union dans un corps politique est une chose très équivoque : la vraie est une union d’harmonie, qui fait que toutes les parties, quelque opposées qu’elles nous paraissent, concourent au bien général de la société, comme des dissonances dans la musique concourent à l’accord total. Il peut y avoir de l’union dans un État où l’on ne croit voir que du trouble, c’est-à-dire une harmonie d’où résulte le bonheur, qui seul est la vraie paix. Il en est comme des parties de cet univers, éternellement liées par l’action des unes et la réaction des autres.",
+   "Mais, dans l’accord du despotisme asiatique, c’est-à-dire, de tout gouvernement qui n’est pas modéré, il y a toujours une division réelle : le laboureur, l’homme de guerre, le négociant, le magistrat, le noble, ne sont joints que parce que les uns oppriment les autres sans résistance, et, si l’on y voit de l’union, ce ne sont pas des citoyens qui sont unis, mais des corps morts, ensevelis les uns auprès des autres.",
+   "Il est vrai que les lois de Rome devinrent impuissantes pour gouverner la République. Mais c’est une chose qu’on a vue toujours, que de bonnes lois, qui ont fait qu’une petite république devient grande, lui deviennent à charge lorsqu’elle s’est agrandie, parce qu’elles étaient telles que leur effet naturel était de faire un grand peuple, et non pas de le gouverner."
+  ]
+ },
+ {
+  "id": "jan008",
+  "auteur": "Jean-Jacques Rousseau",
+  "titre": "Du Contrat social : la religion civile et ses dogmes",
+  "these": "L’État doit fixer une profession de foi civile, réduite aux dogmes sans lesquels on ne peut être bon citoyen, et exclure l’intolérance religieuse, qui ruine la paix et la souveraineté",
+  "reference": "Jean-Jacques Rousseau, *Du Contrat social* (1762), livre IV, chapitre VIII, « De la religion civile »",
+  "tags": [
+   "politique",
+   "Religion",
+   "État"
+  ],
+  "paragraphes": [
+   "Il y a donc une profession de foi purement civile dont il appartient au Souverain de fixer les articles, non pas précisément comme dogmes de religion, mais comme sentiments de sociabilité, sans lesquels il est impossible d’être bon citoyen ni sujet fidèle (1). Sans pouvoir obliger personne à les croire, il peut bannir de l’État quiconque ne les croit pas ; il peut le bannir, non comme impie, mais comme insociable, comme incapable d’aimer sincèrement les lois, la justice, et d’immoler au besoin sa vie à son devoir. Que si quelqu’un, après avoir reconnu publiquement ces mêmes dogmes, se conduit comme ne les croyant pas, qu’il soit puni de mort ; il a commis le plus grand des crimes, il a menti devant les lois.",
+   "Les dogmes de la religion civile doivent être simples, en petit nombre, énoncés avec précision sans explications ni commentaires. L’existence de la divinité puissante, intelligente, bienfaisante, prévoyante et pourvoyante, la vie à venir, le bonheur des justes, le châtiment des méchants, la sainteté du contrat social et des lois ; voilà les dogmes positifs. Quant aux dogmes négatifs, je les borne à un seul ; c’est l’intolérance : elle rentre dans les cultes que nous avons exclus.",
+   "Ceux qui distinguent l’intolérance civile et l’intolérance théologique se trompent, à mon avis. Ces deux intolérances sont inséparables. Il est impossible de vivre en paix avec des gens qu’on croit damnés ; les aimer serait haïr Dieu qui les punit ; il faut absolument qu’on les ramène ou qu’on les tourmente. Partout où l’intolérance théologique est admise, il est impossible qu’elle n’ait pas quelque effet civil (2), et sitôt qu’elle en a, le souverain n’est plus souverain, même au temporel ; dès lors les prêtres sont les vrais maîtres ; les rois ne sont que leurs officiers.",
+   "Maintenant qu’il n’y a plus et qu’il ne peut plus y avoir de religion nationale exclusive, on doit tolérer toutes celles qui tolèrent les autres, autant que leurs dogmes n’ont rien de contraire aux devoirs du citoyen. Mais quiconque ose dire, *hors de l’Église point de salut*, doit être chassé de l’État ; à moins que l’État ne soit l’Église, et que le prince ne soit le pontife. Un tel dogme n’est bon que dans un gouvernement théocratique, dans tout autre il est pernicieux.",
+   "(1) César plaidant pour Catilina tâchait d’établir le dogme de la mortalité de l’âme ; Caton et Cicéron pour le réfuter ne s’amusèrent point à philosopher : ils se contentèrent de montrer que César parlait en mauvais Citoyen et avançait une doctrine pernicieuse à l’État. En effet voilà de quoi devait juger le Sénat de Rome, et non d’une question de théologie.",
+   "(2) Le mariage, par exemple, étant un contrat civil, a des effets civils sans lesquels il est même impossible que la société subsiste. Supposons donc qu’un Clergé vienne à bout de s’attribuer à lui seul le droit de passer cet acte ; droit qu’il doit nécessairement usurper dans toute Religion intolérante. Alors n’est-il pas clair qu’en faisant valoir à propos l’autorité de l’Église il rendra vaine celle du Prince, qui n’aura plus de sujets que ceux que le Clergé voudra bien lui donner. Maître de marier ou de ne pas marier les gens selon qu’ils auront ou n’auront pas telle ou telle doctrine, selon qu’ils admettront ou rejetteront tel ou tel formulaire, selon qu’ils lui seront plus ou moins dévoués, en se conduisant prudemment et tenant ferme, n’est-il pas clair qu’il disposera seul des héritages, des charges, des Citoyens, de l’État même, qui ne saurait subsister n’étant plus composé que des bâtards. Mais, dira-t-on, l’on appellera comme d’abus, on ajournera, décrétera, saisira le temporel. Quelle pitié ! Le Clergé, pour peu qu’il ait, je ne dis pas de courage, mais de bon sens, laissera faire et ira son train ; il laissera tranquillement appeler, ajourner, décréter, saisir, et finira par rester le maître. Ce n’est pas, ce me semble, un grand sacrifice d’abandonner une partie, quand on est sûr de s’emparer du tout."
+  ]
+ },
+ {
+  "id": "jan009",
+  "auteur": "John Stuart Mill",
+  "titre": "Considérations sur le gouvernement représentatif : la liberté suppose une nationalité commune",
+  "these": "Des institutions libres sont presque impossibles dans un pays composé de nationalités différentes : sans solidarité ni opinion publique commune, rien n’y retient le despotisme",
+  "reference": "John Stuart Mill, *Considérations sur le gouvernement représentatif* (1861), chapitre XVI",
+  "tags": [
+   "politique",
+   "Liberté",
+   "État"
+  ],
+  "paragraphes": [
+   "Des institutions libres sont presque impossibles dans un pays composé de nationalités différentes. Chez un peuple sans sentiment de solidarité, surtout si l’on y lit et parle des langues différentes, l’opinion publique unie, nécessaire au fonctionnement du gouvernement représentatif, ne peut exister. Les influences qui forment les opinions et décident des actes politiques diffèrent d’une partie du pays à l’autre. Ce sont des chefs tout à fait différents qui ont la confiance d’une partie du pays et celle d’une autre. Les mêmes livres, journaux, brochures et discours ne leur parviennent pas. Une partie ignore quelles opinions ou quelles incitations circulent dans une autre. Les mêmes événements, les mêmes actes, le même système de gouvernement les affectent de manières différentes, et chacune redoute davantage de tort de la part des autres nationalités que de la part de l’arbitre commun, l’État. Leurs antipathies mutuelles sont généralement bien plus fortes que leur défiance à l’égard du gouvernement. Que l’une d’elles se sente lésée par la politique du souverain commun suffit à en déterminer une autre à soutenir cette politique. Même lorsque toutes sont lésées, aucune n’a le sentiment de pouvoir compter sur la fidélité des autres dans une résistance commune ; aucune n’a la force de résister seule, et chacune peut raisonnablement penser qu’elle sert au mieux son propre intérêt en briguant la faveur du gouvernement contre les autres.",
+   "Surtout, la grande et seule garantie fiable, en dernier recours, contre le despotisme du gouvernement fait alors défaut : la sympathie de l’armée pour le peuple. Les militaires sont, dans toute communauté, ceux chez qui, par la nature même des choses, la distinction entre compatriotes et étrangers est la plus profonde et la plus forte. Pour le reste du peuple, les étrangers ne sont que des inconnus ; pour le soldat, ce sont des hommes contre lesquels il peut être appelé, à une semaine de préavis, à combattre à la vie et à la mort. La différence est pour lui celle qui sépare les amis des ennemis, on pourrait presque dire les hommes, ses semblables, d’une autre espèce d’animaux ; car, à l’égard de l’ennemi, la seule loi est celle de la force, et le seul adoucissement le même que pour les autres animaux : celui de la simple humanité. Des soldats pour le sentiment desquels la moitié ou les trois quarts des sujets d’un même gouvernement sont des étrangers n’auront pas plus de scrupule à les faucher, ni plus le désir d’en demander la raison, que s’ils avaient affaire à des ennemis déclarés. Une armée composée de diverses nationalités n’a d’autre patriotisme que le dévouement au drapeau. De telles armées ont été les bourreaux de la liberté tout au long de l’histoire moderne. Le seul lien qui les unit, ce sont leurs officiers et le gouvernement qu’elles servent, et leur seule idée du devoir public, si elles en ont une, est l’obéissance aux ordres."
+  ]
+ },
+ {
+  "id": "jan010",
+  "auteur": "Paul Orose",
+  "titre": "Histoires contre les païens : l’Empire chrétien, patrie universelle",
+  "these": "L’unité de loi et de religion dans l’Empire chrétien a mis fin aux guerres que nourrissait la diversité des peuples : un Romain chrétien trouve désormais partout une patrie",
+  "reference": "Paul Orose, *Histoires contre les païens* (418), livre V, chapitres 1-2",
+  "tags": [
+   "politique",
+   "histoire",
+   "Religion"
+  ],
+  "paragraphes": [
+   "Nos ancêtres ont fait la guerre ; épuisés par les guerres, ils ont demandé la paix en offrant des tributs : le tribut est le prix de la paix.",
+   "[11] Nous, nous payons des tributs pour ne pas subir les guerres. Ainsi, nous nous trouvons et demeurons dans le port où nos ancêtres n’ont fini par trouver refuge qu’après avoir échappé aux tempêtes du malheur. Qu’on juge donc si notre époque est heureuse ; en tout cas, nous la considérons comme plus heureuse que celle de nos ancêtres, puisque nous jouissons continuellement de ce qu’ils n’avaient choisi qu’en dernier recours.",
+   "[12] En effet, nous ignorons les troubles de la guerre qui les ont accablés. Quant à la tranquillité, dont ils n’ont goûté qu’une faible part après l’avènement de l’Empire sous César et la naissance du Christ, c’est en elle que nous naissons et que nous vieillissons. Ce qui était pour eux un tribut obligatoire de servitude est pour nous une contribution librement consentie à la défense commune.",
+   "[…]",
+   "[14] Autrefois, lorsque les guerres faisaient rage dans le monde entier, chaque province avait ses propres rois, ses propres lois et ses propres coutumes. Il n’existait aucune communauté de sentiments là où régnait une diversité de pouvoirs. Enfin, qu’est-ce qui aurait pu amener à une communauté les peuples indépendants et barbares, alors que la diversité de leurs rites religieux les séparait également par la religion ?",
+   "[15] Si donc quelqu’un, accablé par l’excès de ses malheurs, abandonnait alors sa patrie pour fuir chez l’ennemi, vers quel lieu inconnu pouvait-il se diriger, lui-même inconnu ? Quel peuple, généralement considéré comme ennemi, pouvait-il implorer en tant qu’ennemi ? À qui pouvait-il se fier dès leur première rencontre, alors qu’il n’était attiré par aucune communauté de nom, qu’aucune communauté de droit ne le rapprochait de lui et qu’aucune unité religieuse ne lui garantissait la sécurité ?",
+   "[…]",
+   "[2] Pour moi, qui ai fui dès les premiers troubles, quels qu’ils aient été, parce que je savais en quel lieu je pouvais trouver refuge en toute sécurité, ma patrie est partout, partout se trouvent ma loi et ma religion. À présent, l’Afrique m’a accueilli aussi volontiers que je m’y suis rendu avec confiance. Oui, je le répète, cette Afrique m’a accueilli dans une paix sans arrière-pensée, en m’ouvrant son propre sein et en m’accordant les droits communs à tous. C’est bien d’elle qu’on a pu dire jadis, et à juste titre :",
+   "Nous sommes interdits d’hospitalité sur le rivage sablonneux ; Les guerres éclatent dès le début et nous empêchent de prendre pied sur cette terre.",
+   "À présent, au contraire, elle ouvre spontanément son vaste giron bienveillant pour accueillir ceux qui partagent sa religion et sa paix ; elle invite même ceux qui sont épuisés, afin de leur offrir un abri et de prendre soin d’eux.",
+   "[3] L’immensité de l’Orient, les vastes régions du Nord, les étendues du Midi, ainsi que les territoires les plus généreux et les plus sûrs des grandes îles, tout cela relève de mon droit et de mon nom. Car, lorsque je me rends auprès des chrétiens et des Romains, c’est en tant que Romain et chrétien que je le fais.",
+   "[4] Je ne crains pas les dieux de mon hôte ; je ne crains pas que sa religion entraîne ma mort. Je ne connais aucun lieu que je doive redouter à ce point, où le propriétaire aurait le droit de faire tout ce qu’il veut, tandis que l’étranger n’aurait pas le droit de recourir aux protections qui lui sont dues ; où le droit de l’hôte serait différent du mien.",
+   "[5] Il n’y a qu’un seul Dieu, qui, aux époques où il a voulu se faire connaître, a établi cette unité du royaume ; il est aimé et craint de tous. Les mêmes lois, soumises à ce Dieu unique, règnent partout. Où que j’arrive en étranger, je ne redoute pas d’être soudainement victime de la violence, comme quelqu’un qui serait dépourvu de toute protection.",
+   "[6] Parmi les Romains, je suis Romain, comme je l’ai dit ; parmi les chrétiens, je suis chrétien ; parmi les hommes, je suis un homme. Par les lois, j’en appelle à l’État ; par la religion, à la conscience ; par la communauté, à la nature humaine. Je considère provisoirement toute terre comme ma patrie, puisque ma véritable patrie, celle que j’aime, n’existe absolument pas sur cette terre.",
+   "[7] Je n’ai rien perdu là où je n’ai rien aimé ; et je possède tout dès lors que celui que j’aime est avec moi. D’autant plus que celui-ci est le même auprès de tous : il fait de moi non seulement quelqu’un de connu de tous, mais aussi un proche ; il n’abandonne pas celui qui est dans le besoin, car la terre et tout ce qu’elle contient lui appartiennent, et c’est de cette terre qu’il a ordonné que toutes choses soient communes à tous.",
+   "[8] Tels sont les bienfaits de notre époque : nos ancêtres ne les ont jamais connus dans leur totalité, ni dans la tranquillité dont nous jouissons aujourd’hui, ni dans l’espérance de l’avenir, ni dans la possibilité de trouver un refuge commun. C’est pourquoi ils ont mené des guerres sans fin : privés de la liberté de changer de lieu de résidence et de trouver partout un refuge commun, ils étaient contraints de rester sur leurs terres ; ils y ont péri misérablement ou sont tombés honteusement en esclavage."
+  ]
+ },
+ {
+  "id": "jan011",
+  "auteur": "N. J. Enfield",
+  "titre": "Language vs. Reality : la clarté trompeuse du langage",
+  "these": "Le langage nous coordonne en découpant la réalité, mais sa clarté arrête la pensée : accepter une façon de dire les choses, c’est accepter les actions qu’elle sert à justifier",
+  "reference": "N. J. Enfield, *Language vs. Reality. Why Language Is Good for Lawyers and Bad for Scientists* (2022), conclusion",
+  "tags": [
+   "linguistique",
+   "Langage",
+   "Vérité"
+  ],
+  "paragraphes": [
+   "La réalité compte, parce que notre survie en dépend. Pour nous orienter dans la réalité, en tant qu’individus, nous réduisons d’abord sa complexité au moyen de l’interface de la perception sensorielle. Mais pour nous coordonner autour de la réalité, de concert avec d’autres, le point fort de notre espèce est d’ajouter une autre interface, un niveau supplémentaire de transformation : l’interface qu’on appelle le langage. Nous nous présentons la réalité les uns aux autres en morceaux délimités par le langage. Comme l’a dit le mathématicien Friedrich Waismann, le langage est le couteau dont nous nous servons pour découper les faits. […]",
+   "Un problème est que nous tenons naturellement pour fiables les versions du monde que les mots nous donnent. Et quand nous avons le sentiment de comprendre clairement quelque chose, cela a pour effet d’« arrêter la pensée », comme le dit le philosophe C. Thi Nguyen : « Un sentiment de confusion est le signal que nous devons réfléchir davantage. Mais quand les choses nous semblent claires, nous sommes satisfaits. » Cela crée une sorte de vulnérabilité cognitive, qui permet à tout système de pensée d’une « clarté séduisante » de manipuler les gens. Comme exemples précis de tels systèmes, Nguyen étudie les théories du complot et les bureaucraties. Ce que j’ai essayé de faire comprendre dans ce livre, c’est que le langage lui-même est l’un de ces systèmes d’une clarté séduisante. En fait, il est *le* système d’une clarté séduisante par excellence, avec ses milliers de catégories conventionnelles qui résolvent des problèmes, écartent de l’information et arrêtent la pensée. […]",
+   "Tout ceci est important, parce que lorsque nous consentons à nous coordonner autour des « cartes » linguistiques qu’on nous tend, nous acceptons un ensemble de *raisons d’agir* tenues pour valables. Pourquoi l’as-tu frappée ? Parce que ses paroles m’ont fait du mal. Pourquoi avez-vous brûlé des bâtiments lors d’une manifestation non violente ? Parce que détruire des biens n’est pas de la violence. Pourquoi avez-vous mis vos ouvriers en danger ? Parce qu’ils sont notre stock de capital humain. Quand nous admettons que certains cadrages sont recevables, nous acceptons de vivre dans le monde créé par les actions que ces cadrages serviraient à défendre. […]",
+   "Le pouvoir de cadrer des arguments de façon persuasive n’est – comme la fonction d’avocat elle-même (1) – ni bon ni mauvais en soi. Mais quand ce pouvoir s’exerce, ses effets sont réels, et nous devons en assumer la responsabilité.",
+   "(1) L’auteur fait référence à son opposition entre le scientifique, qui cherche la vérité, et l’avocat, qui cherche la persuasion, comme deux manières d’utiliser le langage, toutes deux étant légitimes, mais dans leur domaine respectif."
+  ]
+ },
+ {
+  "id": "jan012",
+  "auteur": "Steven Mithen",
+  "titre": "The Language Puzzle : l’origine des mots arbitraires",
+  "these": "Contre Rousseau, Mendelssohn suggère que des mots arbitraires ont pu naître peu à peu de sons imitatifs, par association d’idées, mais sans expliquer comment une communauté entière les adopte",
+  "reference": "Steven Mithen, *The Language Puzzle. How We Talked Our Way Out of the Stone Age* (2024), chapitre 6",
+  "tags": [
+   "linguistique",
+   "anthropologie",
+   "Langage"
+  ],
+  "paragraphes": [
+   "Gottfried Leibniz développa les idées épicuriennes sur l’origine du langage en soutenant que les significations arbitraires des mots n’étaient pas nées d’actes de dénomination délibérés, accomplis par des individus, mais d’un long processus social qui avait progressivement transformé des impressions sonores initiales. Cette conception évolutive fut cependant bientôt contestée par presque tous les penseurs et écrivains des Lumières.",
+   "Jean-Jacques Rousseau mena la critique dans son *Discours sur l’inégalité* de 1754. Il soutenait que l’écart entre les cris naturels, proches de ceux des animaux, et les mots arbitraires était trop grand pour avoir été comblé par un processus de changement graduel. Plus fondamentalement, Rousseau et d’autres penseurs des Lumières étaient attachés à l’idée que le langage humain et la pensée rationnelle sont inséparables. Comment, dès lors, des mots arbitraires auraient-ils jamais pu être conçus ? Sans de tels mots, la pensée requise pour les inventer faisait défaut. En outre, comment se serait-on accordé sur les mots arbitraires à employer si les hommes n’avaient pas la capacité de converser, laquelle exigeait des mots arbitraires dont la signification fût déjà fixée par convention ?",
+   "Moses Mendelssohn, philosophe et théologien juif allemand, traduisit le discours de Rousseau en allemand et y joignit un essai en guise de réponse. Il y suggérait que les mots arbitraires avaient pu naître d’une association d’idées qui s’était ensuite défaite. L’exemple de Mendelssohn faisait intervenir un mouton et des fleurs. À l’époque où ils dépendaient encore de l’imitation des sons naturels, des hommes auraient pu rencontrer un mouton entouré de fleurs dans un pré. Si, pour la plupart d’entre eux, le bêlement était associé au mouton, il pouvait, pour certains, évoquer la scène entière : le mouton, les fleurs et le pré. Peu à peu, sur une longue période, des éléments de cette scène auraient pu se perdre, si bien que le bêlement ne serait resté lié qu’aux fleurs, fournissant ainsi un mot qui ressemblait au bêlement d’un mouton, mais qui signifiait « fleur ». Mendelssohn ne répondait cependant pas à l’autre difficulté soulevée par Rousseau : comment ce nouveau mot arbitraire désignant les fleurs aurait-il pu se répandre et être adopté dans toute la communauté linguistique ? D’autres membres de cette communauté, passant par un processus semblable, auraient pu conclure que le bêlement signifiait « mouton », « herbe », « vert » ou n’importe quel autre élément isolé de la scène d’origine. (1)",
+   "(1) L’auteur différencie bien mots iconiques et mots arbitraires, mais insiste sur la continuité dans leur usage et leur apprentissage, de sorte que l’entrée dans le langage se fait par les mots iconiques, dont l’apprentissage est favorisé par les capacités synesthésiques du cerveau surtout chez les enfants, et une fois entrés dans le langage, les humains sont capables de détacher ces mots de leur usage initial, et de les associer à d’autres situations ou objets. Voir également les extraits du chapitre 9 sur les prédispositions humaines à repérer certains éléments de l’environnement."
+  ]
+ },
+ {
+  "id": "jan013",
+  "auteur": "Steven Mithen",
+  "titre": "The Language Puzzle : contre la grammaire universelle de Chomsky",
+  "these": "L’enfant n’a pas besoin d’une grammaire universelle innée : son environnement est riche en indices, et des capacités générales d’apprentissage suffisent à en tirer le sens des mots et les règles",
+  "reference": "Steven Mithen, *The Language Puzzle. How We Talked Our Way Out of the Stone Age* (2024), chapitre 3",
+  "tags": [
+   "linguistique",
+   "psychologie",
+   "Langage"
+  ],
+  "paragraphes": [
+   "L’une des questions les plus persistantes et les plus déroutantes pour les linguistes a été de savoir comment les enfants acquièrent les mots et les règles de la communauté linguistique dans laquelle le hasard les a fait naître. Ils partent de zéro, mais y parviennent si vite et avec si peu d’efforts qu’à trois ans ils sont devenus de vrais moulins à paroles. […]",
+   "L’idée la plus marquante fut avancée par Noam Chomsky dans les années 1950, et développée tout au long de sa longue carrière universitaire, qui se poursuit aujourd’hui (en 2023) alors qu’il a quatre-vingt-quatorze ans. Chomsky soutenait que les enfants ne pouvaient en aucun cas apprendre le langage en se contentant d’écouter parler, parce que cela ne leur fournit pas assez d’informations dans le temps dont ils disposent. Il appelait cela la « pauvreté du stimulus », reprenant ainsi l’opinion exprimée par le psychologue du XIXe siècle William James, qui avait décrit l’environnement des nourrissons comme une « confusion foisonnante et bourdonnante ». Puisque les enfants ne reçoivent, en matière de langage, rien de plus qu’un bruit chaotique, Chomsky soutenait qu’ils devaient être aidés par une capacité génétiquement héritée, qu’il nomma « grammaire universelle ». Celle-ci repose sur l’idée que toutes les langues sont si semblables que les enfants ont simplement besoin d’un ensemble d’outils mentaux spécialisés pour extraire, des énoncés qu’ils entendent, les règles grammaticales propres à leur langue, par exemple s’il faut placer l’adjectif avant ou après le nom.",
+   "[…]",
+   "Une boîte à outils pour l’apprentissage du langage implique une ou plusieurs aires cérébrales dédiées au langage, soutenues par des gènes propres au langage. Malgré les progrès incroyables des neurosciences et de la génétique au cours des dernières décennies, on n’a trouvé ni ces aires cérébrales ni ces gènes. On sait maintenant que la capacité de langage est largement distribuée dans le cerveau et qu’elle repose sur une multitude de gènes, chacun contribuant en même temps à plusieurs et probablement beaucoup de processus cognitifs et physiologiques […]",
+   "Loin d’être pauvres en informations sur le langage, comme l’avait soutenu Chomsky, les environnements foisonnants et bourdonnants des bébés, des tout-petits et des enfants fournissent, on le sait maintenant, une abondance d’indices sur les significations possibles des mots et sur les règles selon lesquelles ils se combinent pour former des énoncés doués de sens. Plus encore, même le cerveau des bébés peut extraire ces significations et ces règles au moyen de processus d’apprentissage généraux, un exploit que Chomsky, travaillant dans les années 1950, ne pouvait imaginer.",
+   "À mesure que progressait, au cours des deux dernières décennies, notre connaissance de l’acquisition du langage, progressait aussi celle de la diversité linguistique, c’est-à-dire des innombrables différences fondamentales entre les langues. Cela aussi mettait en cause la grammaire universelle, car Chomsky et ses partisans s’étaient principalement appuyés sur l’anglais, le français et d’autres langues européennes d’origine proto-européenne. Quand on y ajoute les types de langues très différents venus d’Asie, d’Afrique et d’Australasie, l’éventail des variations devient bien trop large pour qu’une seule boîte à outils d’apprentissage du langage puisse y faire face. (1)",
+   "(1) L’auteur ne rejette pas pour autant l’innéisme, comme le montrent les extraits du chapitre 9, puisqu’il admet que les enfants ont des biais cognitifs, des capacités générales d’induction et de raisonnement statistiques et des prédispositions à comprendre les intentions d’autrui. Mais ces capacités sont générales (all-purpose) et non pas spécialisées pour accomplir des tâches précises (ce qu’était le module du langage ou la thèse de la grammaire universelle)."
+  ]
+ },
+ {
+  "id": "jan014",
+  "auteur": "Steven Mithen",
+  "titre": "The Language Puzzle : le biais d’objet dans l’apprentissage des mots",
+  "these": "L’enfant apprend vite ses premiers mots parce qu’il est porté à les rapporter à des objets entiers et que les mots iconiques, ancrés dans ses sensations, guident son attention",
+  "reference": "Steven Mithen, *The Language Puzzle. How We Talked Our Way Out of the Stone Age* (2024), chapitre 9",
+  "tags": [
+   "linguistique",
+   "psychologie",
+   "Langage"
+  ],
+  "paragraphes": [
+   "Les enfants comprennent intuitivement que le monde contient des entités, des propriétés, des événements et des processus. Ils ont un biais qui les porte à penser aux objets, comme le montrent aussi bien l’apprentissage du langage que d’autres domaines de la cognition. Cela les incite à interpréter les mots nouveaux comme se rapportant à des objets, et à apprendre les noms plus vite que les autres types de mots : le vocabulaire qu’ils acquièrent contient plus de noms d’objets qu’ils n’en entendent dans les paroles qu’on leur adresse. Ce biais n’est pas surprenant, car les noms d’objets sont le type de mots dont la signification est la plus facile à acquérir. D’autres types de mots, comme *le*, *beaucoup* et *de*, sont difficiles à saisir sans la connaissance de leur contexte sémantique, que seule fournit la signification des noms communs et des noms propres. Quelle que soit la langue acquise, les premiers mots des enfants sont semblables : des noms propres de personnes et d’animaux, et des noms communs comme *balle* et *lait*.",
+   "Le biais d’objet incite les enfants à interpréter les mots qu’ils entendent comme se rapportant à des objets entiers. Quand un adulte qui s’occupe de lui montre un chien du doigt et dit *chien*, l’enfant comprend intuitivement que ce mot désigne l’animal entier, et non une simple partie de celui-ci, comme sa queue ou ses oreilles. Il ne croira pas non plus, à tort, que le mot désigne la scène plus large, composée de plusieurs objets, comme « le chien en laisse avec une dame ». […]",
+   "Ce biais d’objet est en outre canalisé par la sensibilité de l’enfant aux mots iconiques, autrement dit par la perception intermodale. […] Ce sont des mots qui imitent un ou plusieurs aspects de leurs référents, comme le son qu’ils produisent, leur taille, leur forme, leur mouvement ou leur texture ; les plus familiers sont les onomatopées. Parce que ces mots sont ancrés dans les sensations de l’enfant, ils sont plus faciles à identifier et à apprendre par association. En entendant un mot d’une seule syllabe contenant une voyelle fermée antérieure, l’enfant sera automatiquement attiré, dans son champ visuel, par les objets petits et rapides, comme une mouche (*fly*) ou une abeille (*bee*). De même, les mots contenant le son /r/ l’orienteront naturellement vers des objets ronds, comme une orange (*orange*) ou une bille (*marble*), et vers des verbes comme *rouler* (*roll*) et *tourner* (*rotate*) (1). Comme nous l’avons déjà noté, les mots iconiques dominent le lexique des enfants jusqu’à l’âge de six ans.",
+   "(1) Nous avons indiqué entre parenthèses les mots anglais qui contiennent bien le son /r/. On remarque que la corrélation est solide mais pas parfaite. Les mots français correspondant ne contiennent pas toujours le son /r/ : ainsi la bille n’a pas de /r/"
+  ]
+ },
+ {
+  "id": "jan015",
+  "auteur": "Steven Mithen",
+  "titre": "The Language Puzzle : saisir les intentions pour apprendre les mots",
+  "these": "L’enfant n’apprend pas les mots par simple association entre sons entendus et choses vues : il en saisit le sens grâce à l’attention conjointe et à la compréhension des intentions d’autrui",
+  "reference": "Steven Mithen, *The Language Puzzle. How We Talked Our Way Out of the Stone Age* (2024), chapitre 9",
+  "tags": [
+   "linguistique",
+   "psychologie",
+   "Langage"
+  ],
+  "paragraphes": [
+   "Les enfants apprennent-ils simplement à associer les mots qu’ils entendent aux choses qu’ils voient ? Il leur faudrait pour cela calculer la co-occurrence statistique entre les mots entendus et les entités vues, afin d’en dériver la signification des mots sur une base probabiliste. Nous savons que les enfants peuvent recourir à l’apprentissage statistique dans diverses tâches d’apprentissage, notamment pour repérer des suites de syllabes récurrentes (c’est-à-dire des mots) dans le flux de la parole. […] Sans en négliger l’importance, [le psychologue Paul Bloom] soutient que l’apprentissage associatif ne fait que compléter les principales voies par lesquelles s’acquiert la signification des mots.",
+   "Si l’apprentissage associatif était le processus principal, les enfants seraient incapables d’apprendre la signification d’un mot qu’ils entendent alors qu’ils regardent autre chose. Ils ne saisiraient pas non plus la signification des mots qui n’ont pas de représentation visuelle, comme penser et savoir. S’il leur fallait calculer la co-occurrence statistique entre les mots entendus et les entités vues, les enfants apprendraient les mots bien plus lentement qu’ils ne le font ; ils hésiteraient en les employant et seraient sujets à l’erreur. Or ce n’est pas le cas : ils font preuve d’un « appariement rapide » (*fast-mapping*), saisissant la signification de mots nouveaux après quelques expositions fortuites, et se trompent rarement. Comment font-ils ?",
+   "[…]",
+   "L’attention conjointe suppose la capacité de suivre la direction du regard d’autrui ou son geste de pointage. Elle oriente le nourrisson vers l’entité dont on parle et l’aide ainsi à saisir la signification du mot, surtout s’il comprend aussi que telle est l’intention de l’autre personne. Les enfants développent leurs compétences d’attention conjointe à des rythmes différents et à des niveaux différents. Des études à long terme sur le développement des nourrissons ont montré que les différences entre enfants dans ces compétences, entre six et dix-huit mois, prédisent l’étendue de leur vocabulaire à trente mois.",
+   "Que les enfants comprennent leur propre intentionnalité et celle d’autrui, on le voit aux noms qu’ils donnent aux images. Au lieu de se fier à ce à quoi l’image ressemble, ils se réfèrent à l’intention de l’artiste. Un enfant de deux ans peut montrer du doigt son propre gribouillage et l’appeler avec assurance « maman »."
   ]
  }
 ]
